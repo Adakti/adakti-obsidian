@@ -33,6 +33,7 @@ export class DashboardView extends ItemView {
     this.contentEl.empty();
     this.contentEl.addClass("adakti-pane");
     const { journal } = this.plugin;
+    this.contentEl.toggleClass("is-empty", !journal);
     if (!journal) {
       const empty = this.contentEl.createDiv({ cls: "adakti-empty" });
       empty.createEl("p", { text: "Import your Adakti export to see your dashboard here." });

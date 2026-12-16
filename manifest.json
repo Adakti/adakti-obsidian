@@ -1,8 +1,8 @@
 {
   "id": "adakti-journal",
   "name": "Adakti Trading Journal",
-  "version": "1.0.0",
-  "minAppVersion": "1.5.7",
+  "version": "1.0.1",
+  "minAppVersion": "1.7.2",
   "description": "Import your Adakti trading journal: a full dashboard, and one note per trading day with your trades, results, tags and journal entries.",
   "author": "Adakti",
   "authorUrl": "https://adakti.com",

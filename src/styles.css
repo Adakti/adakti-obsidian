@@ -243,6 +243,6 @@
 .workspace-leaf-content .adakti-pane { padding: 0; background: #09090b; }
 .theme-light .workspace-leaf-content .adakti-pane { background: #ffffff; }
 .adakti-pane > .adakti-view { padding: 24px clamp(14px, 2.4cqi, 32px) 40px; }
-.workspace-leaf-content .adakti-pane:has(> .adakti-empty) { background: var(--background-primary); }
+.workspace-leaf-content .adakti-pane.is-empty { background: var(--background-primary); }
 .adakti-empty { display: grid; place-content: center; justify-items: center; gap: 12px; height: 100%; padding: 24px; text-align: center; color: var(--text-muted); }
 .adakti-day-missing { color: var(--text-muted); }
