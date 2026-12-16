@@ -1,33 +1,422 @@
 {
   "format": "adakti-ai-export",
   "version": 1,
-  "exported_at": "2026-12-04T21:00:00.000Z",
+  "exported_at": "2026-12-15T21:30:00.000Z",
   "readme": [
-    "Fictional data, for testing the plugin."
+    "Fictional data, to try the plugin."
   ],
+  "accounts": [],
+  "challenge_progress": {
+    "accounts": [
+      {
+        "account_id": "a0",
+        "account_name": "NQ 50K Combine",
+        "archived": false,
+        "currency": "USD",
+        "tracking": "prop_firm",
+        "status": "IN_PROGRESS",
+        "rules": {
+          "label": "Topstep 50K Combine",
+          "prop_firm": "topstep",
+          "size": 50000,
+          "profit_target": 3000,
+          "max_loss_limit": 2000,
+          "daily_loss_limit": 1000
+        },
+        "profit": {
+          "current": 1650.6,
+          "effective_target": 3000,
+          "progress_pct": 55.02
+        },
+        "drawdown": {
+          "buffer_before_liquidation": 1650.6
+        },
+        "daily_loss": {
+          "limit": 1000,
+          "today_pnl": 0
+        }
+      },
+      {
+        "account_id": "a1",
+        "account_name": "ES 100K Combine",
+        "archived": false,
+        "currency": "USD",
+        "tracking": "prop_firm",
+        "status": "IN_PROGRESS",
+        "rules": {
+          "label": "Topstep 100K Combine",
+          "prop_firm": "topstep",
+          "size": 100000,
+          "profit_target": 6000,
+          "max_loss_limit": 3000,
+          "daily_loss_limit": 2000
+        },
+        "profit": {
+          "current": 1024.8,
+          "effective_target": 6000,
+          "progress_pct": 17.08
+        },
+        "drawdown": {
+          "buffer_before_liquidation": 2546.4
+        },
+        "daily_loss": {
+          "limit": 2000,
+          "today_pnl": 247.8
+        }
+      }
+    ]
+  },
+  "payouts": {
+    "summary_by_currency": [
+      {
+        "currency": "USD",
+        "total_costs": 1342,
+        "total_payouts_net_received": 2340,
+        "net": 998
+      }
+    ]
+  },
+  "performance_summary": {
+    "currency": "USD",
+    "stats": {
+      "closed_trades": 89,
+      "net_pnl": 7486.5,
+      "wins": 46,
+      "losses": 43,
+      "breakeven": 0,
+      "win_rate_pct": 51.69,
+      "profit_factor": 1.88,
+      "expectancy": 84.12,
+      "avg_r": 0.4,
+      "r_trades": 89,
+      "max_drawdown": 1587.6
+    }
+  },
   "daily_pnl": {
+    "currency": "USD",
     "timezone": "America/New_York",
-    "days": []
+    "days": [
+      {
+        "date": "2026-10-13",
+        "net_pnl": 413.7,
+        "trades": 2
+      },
+      {
+        "date": "2026-10-14",
+        "net_pnl": 457.8,
+        "trades": 1
+      },
+      {
+        "date": "2026-10-15",
+        "net_pnl": 296.1,
+        "trades": 3
+      },
+      {
+        "date": "2026-10-16",
+        "net_pnl": -14.7,
+        "trades": 2
+      },
+      {
+        "date": "2026-10-19",
+        "net_pnl": 100.8,
+        "trades": 2
+      },
+      {
+        "date": "2026-10-20",
+        "net_pnl": 386.4,
+        "trades": 1
+      },
+      {
+        "date": "2026-10-21",
+        "net_pnl": 352.8,
+        "trades": 2
+      },
+      {
+        "date": "2026-10-22",
+        "net_pnl": 407.4,
+        "trades": 1
+      },
+      {
+        "date": "2026-10-23",
+        "net_pnl": 182.7,
+        "trades": 3
+      },
+      {
+        "date": "2026-10-26",
+        "net_pnl": -184.8,
+        "trades": 1
+      },
+      {
+        "date": "2026-10-27",
+        "net_pnl": -552.3,
+        "trades": 3
+      },
+      {
+        "date": "2026-10-28",
+        "net_pnl": -16.8,
+        "trades": 3
+      },
+      {
+        "date": "2026-10-29",
+        "net_pnl": -808.5,
+        "trades": 3
+      },
+      {
+        "date": "2026-10-30",
+        "net_pnl": 1283.1,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-02",
+        "net_pnl": 163.8,
+        "trades": 2
+      },
+      {
+        "date": "2026-11-03",
+        "net_pnl": 726.6,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-04",
+        "net_pnl": 140.7,
+        "trades": 2
+      },
+      {
+        "date": "2026-11-05",
+        "net_pnl": 741.3,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-09",
+        "net_pnl": -205.8,
+        "trades": 1
+      },
+      {
+        "date": "2026-11-10",
+        "net_pnl": 464.1,
+        "trades": 1
+      },
+      {
+        "date": "2026-11-11",
+        "net_pnl": -69.3,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-12",
+        "net_pnl": 279.3,
+        "trades": 2
+      },
+      {
+        "date": "2026-11-13",
+        "net_pnl": -596.4,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-16",
+        "net_pnl": 390.6,
+        "trades": 1
+      },
+      {
+        "date": "2026-11-17",
+        "net_pnl": 476.7,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-18",
+        "net_pnl": 995.4,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-20",
+        "net_pnl": 852.6,
+        "trades": 2
+      },
+      {
+        "date": "2026-11-23",
+        "net_pnl": -136.5,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-24",
+        "net_pnl": 485.1,
+        "trades": 1
+      },
+      {
+        "date": "2026-11-26",
+        "net_pnl": 472.5,
+        "trades": 1
+      },
+      {
+        "date": "2026-11-27",
+        "net_pnl": -525,
+        "trades": 3
+      },
+      {
+        "date": "2026-11-30",
+        "net_pnl": -98.7,
+        "trades": 3
+      },
+      {
+        "date": "2026-12-01",
+        "net_pnl": 476.7,
+        "trades": 1
+      },
+      {
+        "date": "2026-12-02",
+        "net_pnl": 506.1,
+        "trades": 1
+      },
+      {
+        "date": "2026-12-03",
+        "net_pnl": -73.5,
+        "trades": 3
+      },
+      {
+        "date": "2026-12-07",
+        "net_pnl": -155.4,
+        "trades": 3
+      },
+      {
+        "date": "2026-12-08",
+        "net_pnl": -350.7,
+        "trades": 2
+      },
+      {
+        "date": "2026-12-09",
+        "net_pnl": 512.4,
+        "trades": 1
+      },
+      {
+        "date": "2026-12-10",
+        "net_pnl": -653.1,
+        "trades": 3
+      },
+      {
+        "date": "2026-12-11",
+        "net_pnl": -199.5,
+        "trades": 3
+      },
+      {
+        "date": "2026-12-14",
+        "net_pnl": 315,
+        "trades": 1
+      },
+      {
+        "date": "2026-12-15",
+        "net_pnl": 247.8,
+        "trades": 1
+      }
+    ]
+  },
+  "tag_performance": {
+    "currency": "USD",
+    "rows": [
+      {
+        "tag": "FOMO",
+        "trades": 14,
+        "net_pnl": -905.1,
+        "has_baseline": true,
+        "lift_per_trade": -176.54,
+        "marginal_total": -2471.53,
+        "below_min_sample": false
+      },
+      {
+        "tag": "Revenge trade",
+        "trades": 12,
+        "net_pnl": -753.9,
+        "has_baseline": true,
+        "lift_per_trade": -169.84,
+        "marginal_total": -2038.12,
+        "below_min_sample": false
+      },
+      {
+        "tag": "CPI",
+        "trades": 12,
+        "net_pnl": -747.6,
+        "has_baseline": true,
+        "lift_per_trade": -169.24,
+        "marginal_total": -2030.84,
+        "below_min_sample": false
+      },
+      {
+        "tag": "Moved stop",
+        "trades": 6,
+        "net_pnl": -1253.7,
+        "has_baseline": true,
+        "lift_per_trade": -314.25,
+        "marginal_total": -1885.52,
+        "below_min_sample": false
+      },
+      {
+        "tag": "A+ setup",
+        "trades": 24,
+        "net_pnl": 5682.6,
+        "has_baseline": true,
+        "lift_per_trade": 209.02,
+        "marginal_total": 5016.54,
+        "below_min_sample": false
+      }
+    ]
+  },
+  "playbook_performance": {
+    "currency": "USD",
+    "playbooks": [
+      {
+        "name": "Opening range",
+        "archived": false,
+        "stats": {
+          "closed_trades": 42,
+          "net_pnl": 7870.8,
+          "wins": 28,
+          "losses": 14,
+          "breakeven": 0,
+          "win_rate_pct": 66.67,
+          "profit_factor": 3.97,
+          "expectancy": 187.4,
+          "avg_r": 0.89,
+          "r_trades": 42,
+          "max_drawdown": 564.9
+        }
+      },
+      {
+        "name": "Pullback to VWAP",
+        "archived": false,
+        "stats": {
+          "closed_trades": 26,
+          "net_pnl": 615.3,
+          "wins": 12,
+          "losses": 14,
+          "breakeven": 0,
+          "win_rate_pct": 46.15,
+          "profit_factor": 1.21,
+          "expectancy": 23.67,
+          "avg_r": 0.11,
+          "r_trades": 26,
+          "max_drawdown": 865.2
+        }
+      }
+    ]
   },
   "trades": [
     {
       "id": "t1",
       "account_id": "a1",
-      "account_name": "NQ 50K Combine",
-      "symbol": "NQ",
-      "side": "LONG",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
       "status": "CLOSED",
-      "qty": 1,
-      "entry_time": "2026-12-01T14:35:00.000Z",
-      "exit_time": "2026-12-01T14:52:00.000Z",
-      "avg_entry_price": 21500.25,
-      "avg_exit_price": 21526,
-      "gross_pnl": 515,
+      "qty": 2,
+      "entry_time": "2026-10-13T14:44:00.000Z",
+      "exit_time": "2026-10-13T15:01:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 6055.5,
+      "avg_exit_price": 6052.75,
+      "gross_pnl": 270.9,
       "fees": 0,
       "swap": 0,
-      "net_pnl": 515,
+      "net_pnl": 270.9,
       "currency": "USD",
-      "r_multiple": 1.8,
+      "r_multiple": 1.29,
       "playbook": {
         "id": "p1",
         "name": "Opening range"
@@ -39,30 +428,31 @@
           "category_kind": null
         }
       ],
-      "note": "Waited for the retest. Clean entry.",
+      "note": "Waited for the retest. Clean entry, let it run.",
       "screenshots": []
     },
     {
       "id": "t2",
       "account_id": "a1",
-      "account_name": "NQ 50K Combine",
-      "symbol": "NQ",
-      "side": "SHORT",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
       "status": "CLOSED",
-      "qty": 1,
-      "entry_time": "2026-12-01T15:40:00.000Z",
-      "exit_time": "2026-12-01T15:48:00.000Z",
-      "avg_entry_price": 21540,
-      "avg_exit_price": 21552.5,
-      "gross_pnl": -250,
+      "qty": 2,
+      "entry_time": "2026-10-13T15:51:00.000Z",
+      "exit_time": "2026-10-13T16:01:00.000Z",
+      "duration_sec": 600,
+      "avg_entry_price": 6055.5,
+      "avg_exit_price": 6057,
+      "gross_pnl": 142.8,
       "fees": 0,
       "swap": 0,
-      "net_pnl": -250,
+      "net_pnl": 142.8,
       "currency": "USD",
-      "r_multiple": -1,
+      "r_multiple": 0.68,
       "playbook": {
-        "id": "p1",
-        "name": "Opening range"
+        "id": "p2",
+        "name": "Pullback to VWAP"
       },
       "tags": [
         {
@@ -71,27 +461,1902 @@
           "category_kind": null
         }
       ],
-      "note": "Chased the move | no retest.",
+      "note": null,
       "screenshots": []
     },
     {
       "id": "t3",
       "account_id": "a1",
-      "account_name": "NQ 50K Combine",
+      "account_name": "ES 100K Combine",
       "symbol": "ES",
       "side": "LONG",
       "status": "CLOSED",
       "qty": 2,
-      "entry_time": "2026-12-02T14:31:00.000Z",
-      "exit_time": "2026-12-02T15:10:00.000Z",
-      "avg_entry_price": 6020.5,
-      "avg_exit_price": 6026.25,
-      "gross_pnl": 575,
+      "entry_time": "2026-10-14T14:37:00.000Z",
+      "exit_time": "2026-10-14T14:46:00.000Z",
+      "duration_sec": 540,
+      "avg_entry_price": 6113.25,
+      "avg_exit_price": 6117.75,
+      "gross_pnl": 457.8,
       "fees": 0,
       "swap": 0,
-      "net_pnl": 575,
+      "net_pnl": 457.8,
       "currency": "USD",
-      "r_multiple": 2.1,
+      "r_multiple": 2.18,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t4",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-15T14:55:00.000Z",
+      "exit_time": "2026-10-15T15:06:00.000Z",
+      "duration_sec": 660,
+      "avg_entry_price": 21626.5,
+      "avg_exit_price": 21636.25,
+      "gross_pnl": -197.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -197.4,
+      "currency": "USD",
+      "r_multiple": -0.94,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t5",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-15T15:49:00.000Z",
+      "exit_time": "2026-10-15T16:09:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 21536.25,
+      "avg_exit_price": 21550.5,
+      "gross_pnl": 285.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 285.6,
+      "currency": "USD",
+      "r_multiple": 1.36,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t6",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-15T16:28:00.000Z",
+      "exit_time": "2026-10-15T17:07:00.000Z",
+      "duration_sec": 2340,
+      "avg_entry_price": 21566,
+      "avg_exit_price": 21576.5,
+      "gross_pnl": 207.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 207.9,
+      "currency": "USD",
+      "r_multiple": 0.99,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Straight back in after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t7",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-16T14:52:00.000Z",
+      "exit_time": "2026-10-16T14:59:00.000Z",
+      "duration_sec": 420,
+      "avg_entry_price": 6090,
+      "avg_exit_price": 6091.75,
+      "gross_pnl": 182.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 182.7,
+      "currency": "USD",
+      "r_multiple": 0.87,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t8",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-16T15:44:00.000Z",
+      "exit_time": "2026-10-16T16:15:00.000Z",
+      "duration_sec": 1860,
+      "avg_entry_price": 6025.5,
+      "avg_exit_price": 6027.5,
+      "gross_pnl": -197.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -197.4,
+      "currency": "USD",
+      "r_multiple": -0.94,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t9",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-19T14:44:00.000Z",
+      "exit_time": "2026-10-19T15:06:00.000Z",
+      "duration_sec": 1320,
+      "avg_entry_price": 6076,
+      "avg_exit_price": 6078.75,
+      "gross_pnl": 266.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 266.7,
+      "currency": "USD",
+      "r_multiple": 1.27,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t10",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-19T15:26:00.000Z",
+      "exit_time": "2026-10-19T15:56:00.000Z",
+      "duration_sec": 1800,
+      "avg_entry_price": 6088.75,
+      "avg_exit_price": 6087,
+      "gross_pnl": -165.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -165.9,
+      "currency": "USD",
+      "r_multiple": -0.79,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t11",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-20T14:38:00.000Z",
+      "exit_time": "2026-10-20T15:02:00.000Z",
+      "duration_sec": 1440,
+      "avg_entry_price": 21727.75,
+      "avg_exit_price": 21708.5,
+      "gross_pnl": 386.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 386.4,
+      "currency": "USD",
+      "r_multiple": 1.84,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t12",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-21T14:58:00.000Z",
+      "exit_time": "2026-10-21T15:34:00.000Z",
+      "duration_sec": 2160,
+      "avg_entry_price": 6114.5,
+      "avg_exit_price": 6119.5,
+      "gross_pnl": 504,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 504,
+      "currency": "USD",
+      "r_multiple": 2.4,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t13",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-21T15:35:00.000Z",
+      "exit_time": "2026-10-21T16:12:00.000Z",
+      "duration_sec": 2220,
+      "avg_entry_price": 21546.75,
+      "avg_exit_price": 21554.25,
+      "gross_pnl": -151.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -151.2,
+      "currency": "USD",
+      "r_multiple": -0.72,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t14",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-22T14:38:00.000Z",
+      "exit_time": "2026-10-22T15:12:00.000Z",
+      "duration_sec": 2040,
+      "avg_entry_price": 21794.5,
+      "avg_exit_price": 21774.25,
+      "gross_pnl": 407.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 407.4,
+      "currency": "USD",
+      "r_multiple": 1.94,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t15",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-23T14:34:00.000Z",
+      "exit_time": "2026-10-23T15:09:00.000Z",
+      "duration_sec": 2100,
+      "avg_entry_price": 6065.25,
+      "avg_exit_price": 6067.25,
+      "gross_pnl": 207.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 207.9,
+      "currency": "USD",
+      "r_multiple": 0.99,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t16",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-23T15:40:00.000Z",
+      "exit_time": "2026-10-23T16:08:00.000Z",
+      "duration_sec": 1680,
+      "avg_entry_price": 21452.75,
+      "avg_exit_price": 21444.75,
+      "gross_pnl": -161.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -161.7,
+      "currency": "USD",
+      "r_multiple": -0.77,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t17",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-23T16:21:00.000Z",
+      "exit_time": "2026-10-23T17:01:00.000Z",
+      "duration_sec": 2400,
+      "avg_entry_price": 6042.25,
+      "avg_exit_price": 6043.5,
+      "gross_pnl": 136.5,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 136.5,
+      "currency": "USD",
+      "r_multiple": 0.65,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t18",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-26T14:43:00.000Z",
+      "exit_time": "2026-10-26T14:54:00.000Z",
+      "duration_sec": 660,
+      "avg_entry_price": 21521.75,
+      "avg_exit_price": 21512.5,
+      "gross_pnl": -184.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -184.8,
+      "currency": "USD",
+      "r_multiple": -0.88,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t19",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-27T14:55:00.000Z",
+      "exit_time": "2026-10-27T15:26:00.000Z",
+      "duration_sec": 1860,
+      "avg_entry_price": 21556.75,
+      "avg_exit_price": 21566,
+      "gross_pnl": -182.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -182.7,
+      "currency": "USD",
+      "r_multiple": -0.87,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t20",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-27T15:29:00.000Z",
+      "exit_time": "2026-10-27T15:49:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 21654.25,
+      "avg_exit_price": 21643.5,
+      "gross_pnl": -214.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -214.2,
+      "currency": "USD",
+      "r_multiple": -1.02,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Straight back in after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t21",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-27T16:17:00.000Z",
+      "exit_time": "2026-10-27T16:24:00.000Z",
+      "duration_sec": 420,
+      "avg_entry_price": 21503.5,
+      "avg_exit_price": 21495.75,
+      "gross_pnl": -155.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -155.4,
+      "currency": "USD",
+      "r_multiple": -0.74,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t22",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-28T14:52:00.000Z",
+      "exit_time": "2026-10-28T14:56:00.000Z",
+      "duration_sec": 240,
+      "avg_entry_price": 6049.75,
+      "avg_exit_price": 6045,
+      "gross_pnl": 478.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 478.8,
+      "currency": "USD",
+      "r_multiple": 2.28,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t23",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-28T15:46:00.000Z",
+      "exit_time": "2026-10-28T16:10:00.000Z",
+      "duration_sec": 1440,
+      "avg_entry_price": 6033.5,
+      "avg_exit_price": 6030.5,
+      "gross_pnl": -291.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -291.9,
+      "currency": "USD",
+      "r_multiple": -1.39,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Moved my stop twice. Not the plan.",
+      "screenshots": []
+    },
+    {
+      "id": "t24",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-28T16:21:00.000Z",
+      "exit_time": "2026-10-28T16:28:00.000Z",
+      "duration_sec": 420,
+      "avg_entry_price": 21774.5,
+      "avg_exit_price": 21784.75,
+      "gross_pnl": -203.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -203.7,
+      "currency": "USD",
+      "r_multiple": -0.97,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t25",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-29T14:52:00.000Z",
+      "exit_time": "2026-10-29T15:28:00.000Z",
+      "duration_sec": 2160,
+      "avg_entry_price": 21616,
+      "avg_exit_price": 21605.25,
+      "gross_pnl": -214.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -214.2,
+      "currency": "USD",
+      "r_multiple": -1.02,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t26",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-29T15:41:00.000Z",
+      "exit_time": "2026-10-29T15:58:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 6040.5,
+      "avg_exit_price": 6037.75,
+      "gross_pnl": -277.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -277.2,
+      "currency": "USD",
+      "r_multiple": -1.32,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": "Moved my stop twice. Not the plan.",
+      "screenshots": []
+    },
+    {
+      "id": "t27",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-29T16:27:00.000Z",
+      "exit_time": "2026-10-29T16:44:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 6119.25,
+      "avg_exit_price": 6116,
+      "gross_pnl": -317.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -317.1,
+      "currency": "USD",
+      "r_multiple": -1.51,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": "Moved my stop twice. Not the plan.",
+      "screenshots": []
+    },
+    {
+      "id": "t28",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-30T14:51:00.000Z",
+      "exit_time": "2026-10-30T15:32:00.000Z",
+      "duration_sec": 2460,
+      "avg_entry_price": 21651.25,
+      "avg_exit_price": 21626.5,
+      "gross_pnl": 495.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 495.6,
+      "currency": "USD",
+      "r_multiple": 2.36,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t29",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-10-30T15:48:00.000Z",
+      "exit_time": "2026-10-30T16:08:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 21767.25,
+      "avg_exit_price": 21746.25,
+      "gross_pnl": 422.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 422.1,
+      "currency": "USD",
+      "r_multiple": 2.01,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t30",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-10-30T16:36:00.000Z",
+      "exit_time": "2026-10-30T16:54:00.000Z",
+      "duration_sec": 1080,
+      "avg_entry_price": 6034.25,
+      "avg_exit_price": 6038,
+      "gross_pnl": 365.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 365.4,
+      "currency": "USD",
+      "r_multiple": 1.74,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t31",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-02T15:01:00.000Z",
+      "exit_time": "2026-11-02T15:12:00.000Z",
+      "duration_sec": 660,
+      "avg_entry_price": 21554.5,
+      "avg_exit_price": 21573,
+      "gross_pnl": 369.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 369.6,
+      "currency": "USD",
+      "r_multiple": 1.76,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t32",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-02T15:43:00.000Z",
+      "exit_time": "2026-11-02T16:23:00.000Z",
+      "duration_sec": 2400,
+      "avg_entry_price": 6101.25,
+      "avg_exit_price": 6103.25,
+      "gross_pnl": -205.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -205.8,
+      "currency": "USD",
+      "r_multiple": -0.98,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t33",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-03T14:53:00.000Z",
+      "exit_time": "2026-11-03T15:17:00.000Z",
+      "duration_sec": 1440,
+      "avg_entry_price": 6095.75,
+      "avg_exit_price": 6098.5,
+      "gross_pnl": 283.5,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 283.5,
+      "currency": "USD",
+      "r_multiple": 1.35,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t34",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-03T15:29:00.000Z",
+      "exit_time": "2026-11-03T15:44:00.000Z",
+      "duration_sec": 900,
+      "avg_entry_price": 6074.5,
+      "avg_exit_price": 6076,
+      "gross_pnl": 138.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 138.6,
+      "currency": "USD",
+      "r_multiple": 0.66,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t35",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-03T16:45:00.000Z",
+      "exit_time": "2026-11-03T17:26:00.000Z",
+      "duration_sec": 2460,
+      "avg_entry_price": 21787.5,
+      "avg_exit_price": 21802.75,
+      "gross_pnl": 304.5,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 304.5,
+      "currency": "USD",
+      "r_multiple": 1.45,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t36",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-04T14:37:00.000Z",
+      "exit_time": "2026-11-04T15:15:00.000Z",
+      "duration_sec": 2280,
+      "avg_entry_price": 6111.75,
+      "avg_exit_price": 6113.75,
+      "gross_pnl": -189,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -189,
+      "currency": "USD",
+      "r_multiple": -0.9,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t37",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-04T15:26:00.000Z",
+      "exit_time": "2026-11-04T15:39:00.000Z",
+      "duration_sec": 780,
+      "avg_entry_price": 21431.5,
+      "avg_exit_price": 21415,
+      "gross_pnl": 329.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 329.7,
+      "currency": "USD",
+      "r_multiple": 1.57,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t38",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-05T14:41:00.000Z",
+      "exit_time": "2026-11-05T15:10:00.000Z",
+      "duration_sec": 1740,
+      "avg_entry_price": 21733.5,
+      "avg_exit_price": 21742,
+      "gross_pnl": -170.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -170.1,
+      "currency": "USD",
+      "r_multiple": -0.81,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t39",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-05T15:24:00.000Z",
+      "exit_time": "2026-11-05T15:28:00.000Z",
+      "duration_sec": 240,
+      "avg_entry_price": 6097.5,
+      "avg_exit_price": 6092.5,
+      "gross_pnl": 510.3,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 510.3,
+      "currency": "USD",
+      "r_multiple": 2.43,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t40",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-05T16:44:00.000Z",
+      "exit_time": "2026-11-05T16:58:00.000Z",
+      "duration_sec": 840,
+      "avg_entry_price": 21741,
+      "avg_exit_price": 21721,
+      "gross_pnl": 401.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 401.1,
+      "currency": "USD",
+      "r_multiple": 1.91,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": "Straight back in after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t41",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-09T14:35:00.000Z",
+      "exit_time": "2026-11-09T15:09:00.000Z",
+      "duration_sec": 2040,
+      "avg_entry_price": 6116.75,
+      "avg_exit_price": 6114.75,
+      "gross_pnl": -205.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -205.8,
+      "currency": "USD",
+      "r_multiple": -0.98,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t42",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-10T14:59:00.000Z",
+      "exit_time": "2026-11-10T15:16:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 21564.75,
+      "avg_exit_price": 21588,
+      "gross_pnl": 464.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 464.1,
+      "currency": "USD",
+      "r_multiple": 2.21,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t43",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-11T14:46:00.000Z",
+      "exit_time": "2026-11-11T14:52:00.000Z",
+      "duration_sec": 360,
+      "avg_entry_price": 21409.25,
+      "avg_exit_price": 21395,
+      "gross_pnl": 283.5,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 283.5,
+      "currency": "USD",
+      "r_multiple": 1.35,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t44",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-11T15:40:00.000Z",
+      "exit_time": "2026-11-11T15:50:00.000Z",
+      "duration_sec": 600,
+      "avg_entry_price": 21597.75,
+      "avg_exit_price": 21589.25,
+      "gross_pnl": -168,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -168,
+      "currency": "USD",
+      "r_multiple": -0.8,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t45",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-11T16:18:00.000Z",
+      "exit_time": "2026-11-11T16:25:00.000Z",
+      "duration_sec": 420,
+      "avg_entry_price": 21537.25,
+      "avg_exit_price": 21546.5,
+      "gross_pnl": -184.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -184.8,
+      "currency": "USD",
+      "r_multiple": -0.88,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t46",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-12T14:43:00.000Z",
+      "exit_time": "2026-11-12T15:06:00.000Z",
+      "duration_sec": 1380,
+      "avg_entry_price": 21773.5,
+      "avg_exit_price": 21751.5,
+      "gross_pnl": 438.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 438.9,
+      "currency": "USD",
+      "r_multiple": 2.09,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t47",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-12T15:43:00.000Z",
+      "exit_time": "2026-11-12T16:05:00.000Z",
+      "duration_sec": 1320,
+      "avg_entry_price": 21622,
+      "avg_exit_price": 21614,
+      "gross_pnl": -159.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -159.6,
+      "currency": "USD",
+      "r_multiple": -0.76,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t48",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-13T14:39:00.000Z",
+      "exit_time": "2026-11-13T14:56:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 21627.25,
+      "avg_exit_price": 21617.25,
+      "gross_pnl": -201.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -201.6,
+      "currency": "USD",
+      "r_multiple": -0.96,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t49",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-13T15:46:00.000Z",
+      "exit_time": "2026-11-13T16:17:00.000Z",
+      "duration_sec": 1860,
+      "avg_entry_price": 21409,
+      "avg_exit_price": 21419.75,
+      "gross_pnl": -214.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -214.2,
+      "currency": "USD",
+      "r_multiple": -1.02,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t50",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-13T16:23:00.000Z",
+      "exit_time": "2026-11-13T17:04:00.000Z",
+      "duration_sec": 2460,
+      "avg_entry_price": 6030.5,
+      "avg_exit_price": 6032.25,
+      "gross_pnl": -180.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -180.6,
+      "currency": "USD",
+      "r_multiple": -0.86,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Straight back in after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t51",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-16T14:51:00.000Z",
+      "exit_time": "2026-11-16T14:55:00.000Z",
+      "duration_sec": 240,
+      "avg_entry_price": 21723.75,
+      "avg_exit_price": 21743.25,
+      "gross_pnl": 390.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 390.6,
+      "currency": "USD",
+      "r_multiple": 1.86,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t52",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-17T15:00:00.000Z",
+      "exit_time": "2026-11-17T15:18:00.000Z",
+      "duration_sec": 1080,
+      "avg_entry_price": 6112.75,
+      "avg_exit_price": 6110.75,
+      "gross_pnl": -193.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -193.2,
+      "currency": "USD",
+      "r_multiple": -0.92,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t53",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-17T15:51:00.000Z",
+      "exit_time": "2026-11-17T16:09:00.000Z",
+      "duration_sec": 1080,
+      "avg_entry_price": 6046.75,
+      "avg_exit_price": 6050,
+      "gross_pnl": 329.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 329.7,
+      "currency": "USD",
+      "r_multiple": 1.57,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t54",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-17T16:19:00.000Z",
+      "exit_time": "2026-11-17T16:58:00.000Z",
+      "duration_sec": 2340,
+      "avg_entry_price": 6111,
+      "avg_exit_price": 6107.5,
+      "gross_pnl": 340.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 340.2,
+      "currency": "USD",
+      "r_multiple": 1.62,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t55",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-18T14:51:00.000Z",
+      "exit_time": "2026-11-18T15:05:00.000Z",
+      "duration_sec": 840,
+      "avg_entry_price": 21647.5,
+      "avg_exit_price": 21666.75,
+      "gross_pnl": 384.3,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 384.3,
+      "currency": "USD",
+      "r_multiple": 1.83,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t56",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-18T15:33:00.000Z",
+      "exit_time": "2026-11-18T16:13:00.000Z",
+      "duration_sec": 2400,
+      "avg_entry_price": 21511,
+      "avg_exit_price": 21523,
+      "gross_pnl": 239.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 239.4,
+      "currency": "USD",
+      "r_multiple": 1.14,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t57",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-18T16:45:00.000Z",
+      "exit_time": "2026-11-18T16:55:00.000Z",
+      "duration_sec": 600,
+      "avg_entry_price": 6115.75,
+      "avg_exit_price": 6112,
+      "gross_pnl": 371.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 371.7,
+      "currency": "USD",
+      "r_multiple": 1.77,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t58",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-20T14:59:00.000Z",
+      "exit_time": "2026-11-20T15:32:00.000Z",
+      "duration_sec": 1980,
+      "avg_entry_price": 6055.25,
+      "avg_exit_price": 6059.75,
+      "gross_pnl": 438.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 438.9,
+      "currency": "USD",
+      "r_multiple": 2.09,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t59",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-20T15:40:00.000Z",
+      "exit_time": "2026-11-20T15:44:00.000Z",
+      "duration_sec": 240,
+      "avg_entry_price": 21667,
+      "avg_exit_price": 21687.75,
+      "gross_pnl": 413.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 413.7,
+      "currency": "USD",
+      "r_multiple": 1.97,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t60",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-23T14:55:00.000Z",
+      "exit_time": "2026-11-23T15:00:00.000Z",
+      "duration_sec": 300,
+      "avg_entry_price": 6033,
+      "avg_exit_price": 6035,
+      "gross_pnl": 207.9,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 207.9,
+      "currency": "USD",
+      "r_multiple": 0.99,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t61",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-23T15:53:00.000Z",
+      "exit_time": "2026-11-23T16:21:00.000Z",
+      "duration_sec": 1680,
+      "avg_entry_price": 6075.75,
+      "avg_exit_price": 6074,
+      "gross_pnl": -168,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -168,
+      "currency": "USD",
+      "r_multiple": -0.8,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t62",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-23T16:30:00.000Z",
+      "exit_time": "2026-11-23T16:47:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 21755.75,
+      "avg_exit_price": 21747,
+      "gross_pnl": -176.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -176.4,
+      "currency": "USD",
+      "r_multiple": -0.84,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Straight back in after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t63",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-24T14:58:00.000Z",
+      "exit_time": "2026-11-24T15:32:00.000Z",
+      "duration_sec": 2040,
+      "avg_entry_price": 21588.5,
+      "avg_exit_price": 21612.75,
+      "gross_pnl": 485.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 485.1,
+      "currency": "USD",
+      "r_multiple": 2.31,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t64",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-26T14:36:00.000Z",
+      "exit_time": "2026-11-26T15:02:00.000Z",
+      "duration_sec": 1560,
+      "avg_entry_price": 21598.5,
+      "avg_exit_price": 21575,
+      "gross_pnl": 472.5,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 472.5,
+      "currency": "USD",
+      "r_multiple": 2.25,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t65",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-27T14:53:00.000Z",
+      "exit_time": "2026-11-27T15:27:00.000Z",
+      "duration_sec": 2040,
+      "avg_entry_price": 6109.75,
+      "avg_exit_price": 6108.25,
+      "gross_pnl": -153.3,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -153.3,
+      "currency": "USD",
+      "r_multiple": -0.73,
       "playbook": {
         "id": "p1",
         "name": "Opening range"
@@ -105,114 +2370,803 @@
         {
           "name": "CPI",
           "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t66",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-27T15:42:00.000Z",
+      "exit_time": "2026-11-27T16:14:00.000Z",
+      "duration_sec": 1920,
+      "avg_entry_price": 21580.75,
+      "avg_exit_price": 21570.25,
+      "gross_pnl": -210,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -210,
+      "currency": "USD",
+      "r_multiple": -1,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
           "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
         }
       ],
       "note": null,
       "screenshots": []
     },
     {
-      "id": "t4",
+      "id": "t67",
       "account_id": "a1",
-      "account_name": "NQ 50K Combine",
-      "symbol": "NQ",
-      "side": "LONG",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
       "status": "CLOSED",
       "qty": 2,
-      "entry_time": "2026-12-03T15:05:00.000Z",
-      "exit_time": "2026-12-03T15:20:00.000Z",
-      "avg_entry_price": 21480,
-      "avg_exit_price": 21469,
-      "gross_pnl": -440,
+      "entry_time": "2026-11-27T16:45:00.000Z",
+      "exit_time": "2026-11-27T16:54:00.000Z",
+      "duration_sec": 540,
+      "avg_entry_price": 6044,
+      "avg_exit_price": 6045.5,
+      "gross_pnl": -161.7,
       "fees": 0,
       "swap": 0,
-      "net_pnl": -440,
+      "net_pnl": -161.7,
       "currency": "USD",
-      "r_multiple": -1.1,
+      "r_multiple": -0.77,
       "playbook": null,
       "tags": [
         {
           "name": "Revenge trade",
           "category": null,
           "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
         }
       ],
-      "note": "Second trade after the stop. Should have walked away.",
+      "note": null,
       "screenshots": []
     },
     {
-      "id": "t5",
-      "account_id": "a1",
-      "account_name": "FTMO 25K",
-      "symbol": "EURUSD",
+      "id": "t68",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
       "side": "LONG",
       "status": "CLOSED",
-      "qty": 0.5,
-      "entry_time": "2026-12-03T09:10:00.000Z",
-      "exit_time": "2026-12-03T11:30:00.000Z",
-      "avg_entry_price": 1.0521,
-      "avg_exit_price": 1.0546,
-      "gross_pnl": 125,
+      "qty": 1,
+      "entry_time": "2026-11-30T15:00:00.000Z",
+      "exit_time": "2026-11-30T15:20:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 21433,
+      "avg_exit_price": 21422.5,
+      "gross_pnl": -210,
       "fees": 0,
       "swap": 0,
-      "net_pnl": 125,
-      "currency": "EUR",
-      "r_multiple": 1.4,
-      "playbook": null,
+      "net_pnl": -210,
+      "currency": "USD",
+      "r_multiple": -1,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t69",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-11-30T15:39:00.000Z",
+      "exit_time": "2026-11-30T15:59:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 6102.75,
+      "avg_exit_price": 6104.75,
+      "gross_pnl": -212.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -212.1,
+      "currency": "USD",
+      "r_multiple": -1.01,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
       "tags": [],
       "note": null,
       "screenshots": []
     },
     {
-      "id": "t6",
+      "id": "t70",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-11-30T16:42:00.000Z",
+      "exit_time": "2026-11-30T16:59:00.000Z",
+      "duration_sec": 1020,
+      "avg_entry_price": 21700.25,
+      "avg_exit_price": 21684,
+      "gross_pnl": 323.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 323.4,
+      "currency": "USD",
+      "r_multiple": 1.54,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t71",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-01T14:58:00.000Z",
+      "exit_time": "2026-12-01T15:32:00.000Z",
+      "duration_sec": 2040,
+      "avg_entry_price": 21486.5,
+      "avg_exit_price": 21462.75,
+      "gross_pnl": 476.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 476.7,
+      "currency": "USD",
+      "r_multiple": 2.27,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t72",
       "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-02T14:40:00.000Z",
+      "exit_time": "2026-12-02T15:20:00.000Z",
+      "duration_sec": 2400,
+      "avg_entry_price": 6080,
+      "avg_exit_price": 6075,
+      "gross_pnl": 506.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 506.1,
+      "currency": "USD",
+      "r_multiple": 2.41,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t73",
+      "account_id": "a0",
       "account_name": "NQ 50K Combine",
       "symbol": "NQ",
       "side": "LONG",
-      "status": "OPEN",
+      "status": "CLOSED",
       "qty": 1,
-      "entry_time": "2026-12-04T15:00:00.000Z",
-      "exit_time": null,
-      "avg_entry_price": 21600,
-      "avg_exit_price": null,
-      "gross_pnl": 0,
+      "entry_time": "2026-12-03T14:35:00.000Z",
+      "exit_time": "2026-12-03T15:05:00.000Z",
+      "duration_sec": 1800,
+      "avg_entry_price": 21403.25,
+      "avg_exit_price": 21422.25,
+      "gross_pnl": 378,
       "fees": 0,
       "swap": 0,
-      "net_pnl": 0,
+      "net_pnl": 378,
       "currency": "USD",
-      "r_multiple": null,
+      "r_multiple": 1.8,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t74",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-03T15:41:00.000Z",
+      "exit_time": "2026-12-03T16:21:00.000Z",
+      "duration_sec": 2400,
+      "avg_entry_price": 21515.75,
+      "avg_exit_price": 21503.25,
+      "gross_pnl": -247.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -247.8,
+      "currency": "USD",
+      "r_multiple": -1.18,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t75",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-03T16:27:00.000Z",
+      "exit_time": "2026-12-03T16:58:00.000Z",
+      "duration_sec": 1860,
+      "avg_entry_price": 6036,
+      "avg_exit_price": 6034,
+      "gross_pnl": -203.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -203.7,
+      "currency": "USD",
+      "r_multiple": -0.97,
       "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t76",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-07T14:57:00.000Z",
+      "exit_time": "2026-12-07T15:10:00.000Z",
+      "duration_sec": 780,
+      "avg_entry_price": 6042,
+      "avg_exit_price": 6040.25,
+      "gross_pnl": -170.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -170.1,
+      "currency": "USD",
+      "r_multiple": -0.81,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t77",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-07T15:32:00.000Z",
+      "exit_time": "2026-12-07T15:46:00.000Z",
+      "duration_sec": 840,
+      "avg_entry_price": 6103.25,
+      "avg_exit_price": 6101.5,
+      "gross_pnl": -174.3,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -174.3,
+      "currency": "USD",
+      "r_multiple": -0.83,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t78",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-07T16:40:00.000Z",
+      "exit_time": "2026-12-07T17:02:00.000Z",
+      "duration_sec": 1320,
+      "avg_entry_price": 6053.25,
+      "avg_exit_price": 6051.25,
+      "gross_pnl": 189,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 189,
+      "currency": "USD",
+      "r_multiple": 0.9,
+      "playbook": {
+        "id": "p2",
+        "name": "Pullback to VWAP"
+      },
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": "NEWS"
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t79",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-08T14:35:00.000Z",
+      "exit_time": "2026-12-08T14:47:00.000Z",
+      "duration_sec": 720,
+      "avg_entry_price": 6044.5,
+      "avg_exit_price": 6042.75,
+      "gross_pnl": -180.6,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -180.6,
+      "currency": "USD",
+      "r_multiple": -0.86,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
       "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t80",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-08T15:43:00.000Z",
+      "exit_time": "2026-12-08T16:01:00.000Z",
+      "duration_sec": 1080,
+      "avg_entry_price": 21691.5,
+      "avg_exit_price": 21700,
+      "gross_pnl": -170.1,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -170.1,
+      "currency": "USD",
+      "r_multiple": -0.81,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t81",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-09T14:32:00.000Z",
+      "exit_time": "2026-12-09T14:46:00.000Z",
+      "duration_sec": 840,
+      "avg_entry_price": 21413.25,
+      "avg_exit_price": 21438.75,
+      "gross_pnl": 512.4,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 512.4,
+      "currency": "USD",
+      "r_multiple": 2.44,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t82",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-10T14:33:00.000Z",
+      "exit_time": "2026-12-10T14:53:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 6060.25,
+      "avg_exit_price": 6058.25,
+      "gross_pnl": -193.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -193.2,
+      "currency": "USD",
+      "r_multiple": -0.92,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t83",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-10T15:26:00.000Z",
+      "exit_time": "2026-12-10T16:05:00.000Z",
+      "duration_sec": 2340,
+      "avg_entry_price": 6079,
+      "avg_exit_price": 6077.5,
+      "gross_pnl": -151.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -151.2,
+      "currency": "USD",
+      "r_multiple": -0.72,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t84",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-10T16:40:00.000Z",
+      "exit_time": "2026-12-10T16:49:00.000Z",
+      "duration_sec": 540,
+      "avg_entry_price": 21411.75,
+      "avg_exit_price": 21396.25,
+      "gross_pnl": -308.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -308.7,
+      "currency": "USD",
+      "r_multiple": -1.47,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Moved stop",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Moved my stop twice. Not the plan.",
+      "screenshots": []
+    },
+    {
+      "id": "t85",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-11T14:58:00.000Z",
+      "exit_time": "2026-12-11T15:18:00.000Z",
+      "duration_sec": 1200,
+      "avg_entry_price": 6105.5,
+      "avg_exit_price": 6107.5,
+      "gross_pnl": 203.7,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 203.7,
+      "currency": "USD",
+      "r_multiple": 0.97,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t86",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-11T15:33:00.000Z",
+      "exit_time": "2026-12-11T15:46:00.000Z",
+      "duration_sec": 780,
+      "avg_entry_price": 21551.75,
+      "avg_exit_price": 21541.25,
+      "gross_pnl": -210,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -210,
+      "currency": "USD",
+      "r_multiple": -1,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move, no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t87",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-11T16:25:00.000Z",
+      "exit_time": "2026-12-11T16:56:00.000Z",
+      "duration_sec": 1860,
+      "avg_entry_price": 21491.25,
+      "avg_exit_price": 21481.5,
+      "gross_pnl": -193.2,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -193.2,
+      "currency": "USD",
+      "r_multiple": -0.92,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t88",
+      "account_id": "a0",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-14T14:48:00.000Z",
+      "exit_time": "2026-12-14T14:57:00.000Z",
+      "duration_sec": 540,
+      "avg_entry_price": 21544.25,
+      "avg_exit_price": 21560,
+      "gross_pnl": 315,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 315,
+      "currency": "USD",
+      "r_multiple": 1.5,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry, let it run.",
+      "screenshots": []
+    },
+    {
+      "id": "t89",
+      "account_id": "a1",
+      "account_name": "ES 100K Combine",
+      "symbol": "ES",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-15T14:56:00.000Z",
+      "exit_time": "2026-12-15T15:33:00.000Z",
+      "duration_sec": 2220,
+      "avg_entry_price": 6047.5,
+      "avg_exit_price": 6045,
+      "gross_pnl": 247.8,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 247.8,
+      "currency": "USD",
+      "r_multiple": 1.18,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
       "note": null,
       "screenshots": []
     }
   ],
   "journal_entries": [
     {
-      "id": "e2026-12-01",
-      "date": "2026-12-01",
-      "title": "First day of the month",
-      "mood_1_to_5": 3,
+      "id": "e2026-12-15",
+      "date": "2026-12-15",
+      "title": "Stay with the plan",
       "mood_before_1_to_5": 4,
+      "mood_1_to_5": 4,
       "mindset_words": [
         "Calm"
       ],
-      "content": "Good plan, one impulsive trade.\n\n- Stick to the retest\n- Stop after one loss",
+      "content": "Good plan today.\n\n- Stick to the retest\n- Stop after one loss",
       "screenshot_count": 0,
       "screenshots": [],
-      "updated_at": "2026-12-01T20:00:00.000Z"
+      "updated_at": "2026-12-15T21:00:00.000Z"
     },
     {
-      "id": "e2026-12-05",
-      "date": "2026-12-05",
-      "title": "Weekly review",
-      "mood_1_to_5": 4,
-      "mood_before_1_to_5": null,
-      "mindset_words": [],
-      "content": "Best setup: opening range. Worst habit: second trade after a stop.",
+      "id": "e2026-12-14",
+      "date": "2026-12-14",
+      "title": "Tired session",
+      "mood_before_1_to_5": 2,
+      "mood_1_to_5": 2,
+      "mindset_words": [
+        "Tired",
+        "Impatient"
+      ],
+      "content": "Slept badly. Smaller size next time.",
       "screenshot_count": 0,
       "screenshots": [],
-      "updated_at": "2026-12-05T20:00:00.000Z"
+      "updated_at": "2026-12-14T21:00:00.000Z"
     }
   ]
 }

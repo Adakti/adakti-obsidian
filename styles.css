@@ -1,0 +1,86 @@
+.adakti-view { --up: var(--color-green); --down: var(--color-red); color: var(--text-normal); font-variant-numeric: tabular-nums; container-type: inline-size; }
+.adakti-view .is-up { color: var(--up); }
+.adakti-view .is-down { color: var(--down); }
+.adakti-view h3 { margin: 0 0 4px; font-size: 1.05em; font-weight: 600; }
+.adakti-view small, .adakti-hint, .adakti-foot { color: var(--text-muted); font-size: 0.82em; }
+.adakti-view button { font: inherit; box-shadow: none; cursor: pointer; }
+.adakti-view button:focus-visible, .adakti-curve-box:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.adakti-hero { padding: 8px 0 20px; }
+.adakti-hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 16px; }
+.adakti-hero-label { display: block; color: var(--text-muted); }
+.adakti-hero-value { display: block; font-size: clamp(2.2em, 8cqi, 3.6em); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.adakti-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.adakti-fact span { display: block; color: var(--text-muted); font-size: 0.82em; }
+.adakti-fact b { font-size: 1.15em; font-weight: 600; }
+.adakti-curve-box { position: relative; height: clamp(150px, 28cqi, 250px); cursor: pointer; border-radius: var(--radius-m); touch-action: pan-y; }
+.adakti-curve { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.adakti-curve-area { fill: currentColor; opacity: 0.14; }
+.adakti-curve-line { fill: none; stroke: currentColor; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.adakti-curve-zero { stroke: var(--text-faint); stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.adakti-curve-dot, .adakti-curve-tip { position: absolute; left: var(--x); opacity: 0; pointer-events: none; }
+.adakti-curve-dot { top: var(--y); width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--text-normal); border: 2px solid var(--background-primary); }
+.adakti-curve-tip { top: 4px; transform: translateX(calc(-1 * var(--x))); white-space: nowrap; padding: 4px 10px; border-radius: var(--radius-m); background: var(--background-secondary-alt); border: 1px solid var(--background-modifier-border); font-size: 0.85em; }
+.adakti-curve-box.is-active > span { opacity: 1; }
+.adakti-columns { display: grid; gap: 16px; margin-bottom: 16px; }
+@container (min-width: 720px) { .adakti-columns { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+.adakti-stack { display: grid; gap: 16px; align-content: start; }
+.adakti-panel { min-width: 0; padding: 16px; border-radius: var(--radius-l); background: var(--background-secondary); }
+.adakti-hint { margin: 0 0 12px; }
+.adakti-cal-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.adakti-cal-title { font-size: 1.05em; }
+.adakti-cal-total { font-weight: 600; }
+.adakti-cal-nav { margin-left: auto; display: flex; gap: 4px; }
+.adakti-view .adakti-nav { width: 34px; height: 34px; padding: 0; font-size: 1.3em; line-height: 1; border: 0; border-radius: var(--radius-m); background: var(--background-modifier-hover); color: var(--text-normal); }
+.adakti-view .adakti-nav:disabled { opacity: 0.35; cursor: default; }
+.adakti-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.adakti-cal-head { color: var(--text-faint); font-size: 0.78em; text-align: center; }
+.adakti-view .adakti-cal-day { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; height: auto; min-height: 62px; padding: 5px 7px; border: 0; border-radius: var(--radius-m); background: var(--background-primary); color: var(--text-faint); overflow: hidden; white-space: nowrap; }
+.adakti-cal-day i { font-style: normal; font-size: 0.78em; }
+.adakti-view .adakti-cal-day.has-trades { color: var(--text-normal); }
+.adakti-view .adakti-cal-day.is-up { background: color-mix(in srgb, var(--up) var(--power), var(--background-primary)); }
+.adakti-view .adakti-cal-day.is-down { background: color-mix(in srgb, var(--down) var(--power), var(--background-primary)); }
+.adakti-view .adakti-cal-day.has-trades:hover { box-shadow: inset 0 0 0 2px var(--text-normal); }
+.adakti-cal-day b { font-size: 0.92em; }
+.adakti-view .adakti-cal-day small { color: inherit; opacity: 0.75; font-size: 0.72em; }
+@container (max-width: 520px) { .adakti-view .adakti-cal-day small { display: none; } .adakti-view .adakti-cal-day { min-height: 46px; padding: 4px; } .adakti-cal-day b { font-size: 0.68em; } }
+.adakti-account { padding: 12px 0; }
+.adakti-account + .adakti-account { border-top: 1px solid var(--background-modifier-border); }
+.adakti-account header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.adakti-status { font-size: 0.82em; color: var(--text-muted); }
+.adakti-status.is-passed { color: var(--up); }
+.adakti-status.is-failed { color: var(--down); }
+.adakti-meter { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; margin-top: 10px; }
+.adakti-meter-label { font-size: 0.88em; color: var(--text-muted); }
+.adakti-meter small { grid-column: 2; text-align: right; }
+.adakti-meter-bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / var(--fill) 100% var(--background-modifier-border); }
+.adakti-meter-bar.is-safe { color: var(--up); }
+.adakti-meter-bar.is-warning { color: var(--color-orange); }
+.adakti-meter-bar.is-danger { color: var(--down); }
+.adakti-meter-bar.is-accent { color: var(--interactive-accent); }
+.adakti-meter-bar.is-plain { color: var(--text-muted); }
+.adakti-habit { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 5em; align-items: center; gap: 10px; padding: 5px 0; }
+.adakti-habit-name { line-height: 1.2; }
+.adakti-habit-name small { display: block; }
+.adakti-habit > b { text-align: right; }
+.adakti-habit-track { display: block; height: 14px; border-radius: 3px; background: var(--background-primary); overflow: hidden; }
+.adakti-habit-bar { display: block; height: 100%; width: var(--size); background: currentColor; border-radius: 3px; }
+.adakti-book { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 0; }
+.adakti-book + .adakti-book { border-top: 1px solid var(--background-modifier-border); }
+.adakti-book b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.1em; }
+.adakti-money { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 10px; }
+.adakti-day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 12px; color: var(--text-muted); }
+.adakti-trade { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 14px 16px; margin-bottom: 10px; border-radius: var(--radius-l); background: var(--background-secondary); }
+.adakti-view .adakti-trade { color: var(--text-normal); }
+.adakti-trade-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.adakti-trade-main strong { font-size: 1.2em; }
+.adakti-trade-time, .adakti-trade-price { color: var(--text-muted); font-size: 0.9em; }
+.adakti-trade-result { text-align: right; line-height: 1.2; }
+.adakti-trade-result b { display: block; font-size: 1.2em; }
+.adakti-trade > .adakti-habit-track { grid-column: 1 / -1; height: 5px; }
+.adakti-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.adakti-chip { padding: 2px 9px; border-radius: 99px; font-size: 0.82em; background: var(--background-modifier-hover); }
+.adakti-chip.is-book { background: var(--interactive-accent); color: var(--text-on-accent); }
+.adakti-chip.is-quiet { background: none; color: var(--text-muted); padding-inline: 2px; }
+.adakti-view .adakti-trade-note { grid-column: 1 / -1; margin: 0; white-space: pre-wrap; }
+.adakti-panel-cal { display: flex; flex-direction: column; }
+.adakti-panel-cal .adakti-cal { flex: 1; grid-template-rows: auto; grid-auto-rows: minmax(min-content, 1fr); }
