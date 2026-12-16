@@ -1,21 +1,80 @@
-import { normalizePath, Plugin, PluginSettingTab, Setting, type App } from "obsidian";
+import { normalizePath, Notice, Plugin, PluginSettingTab, Setting, type App } from "obsidian";
+import { DASHBOARD_VIEW, DashboardView } from "./dashboard-view";
 import { ImportModal } from "./import-modal";
+import type { StoredJournal } from "./journal";
+import { DAY_CODE_BLOCK, dayFormatter } from "./render";
+import { notePath } from "./sync";
+import { renderDay } from "./ui";
 
 interface AdaktiSettings {
   folder: string;
+}
+interface StoredData {
+  settings?: Partial<AdaktiSettings>;
+  journal?: StoredJournal;
 }
 
 const DEFAULT_SETTINGS: AdaktiSettings = { folder: "Adakti" };
 
 export default class AdaktiJournalPlugin extends Plugin {
   settings: AdaktiSettings = DEFAULT_SETTINGS;
+  journal: StoredJournal | null = null;
 
   async onload(): Promise<void> {
-    this.settings = { ...DEFAULT_SETTINGS, ...((await this.loadData()) as Partial<AdaktiSettings> | null) };
-    const open = () => new ImportModal(this.app, this.settings.folder).open();
-    this.addRibbonIcon("candlestick-chart", "Import Adakti journal", open);
-    this.addCommand({ id: "import-export-file", name: "Import journal export", callback: open });
+    const stored = (await this.loadData()) as StoredData | null;
+    this.settings = { ...DEFAULT_SETTINGS, ...stored?.settings };
+    this.journal = stored?.journal ?? null;
+
+    this.registerView(DASHBOARD_VIEW, (leaf) => new DashboardView(leaf, this));
+    this.registerMarkdownCodeBlockProcessor(DAY_CODE_BLOCK, (source, el) => this.drawDay(source.trim(), el));
+    this.addRibbonIcon("candlestick-chart", "Open Adakti dashboard", () => void this.openDashboard());
+    this.addCommand({ id: "open-dashboard", name: "Open dashboard", callback: () => void this.openDashboard() });
+    this.addCommand({ id: "import-export-file", name: "Import journal export", callback: () => this.openImport() });
     this.addSettingTab(new AdaktiSettingTab(this.app, this));
+  }
+
+  openImport(): void {
+    new ImportModal(this.app, this.settings.folder, async (journal) => {
+      this.journal = journal;
+      await this.save();
+      for (const leaf of this.app.workspace.getLeavesOfType(DASHBOARD_VIEW)) {
+        if (leaf.view instanceof DashboardView) leaf.view.draw();
+      }
+      await this.openDashboard();
+    }).open();
+  }
+
+  async openDashboard(): Promise<void> {
+    const { workspace } = this.app;
+    const existing = workspace.getLeavesOfType(DASHBOARD_VIEW)[0];
+    const leaf = existing ?? workspace.getLeaf("tab");
+    if (!existing) await leaf.setViewState({ type: DASHBOARD_VIEW, active: true });
+    await workspace.revealLeaf(leaf);
+  }
+
+  async openDay(date: string): Promise<void> {
+    const path = normalizePath(notePath(this.settings.folder, date));
+    const file = this.app.vault.getFileByPath(path);
+    if (!file) {
+      new Notice(`Adakti: the note ${path} was not found. Import your export again to create it.`);
+      return;
+    }
+    await this.app.workspace.getLeaf("tab").openFile(file);
+  }
+
+  async save(): Promise<void> {
+    await this.saveData({ settings: this.settings, journal: this.journal ?? undefined } satisfies StoredData);
+  }
+
+  private drawDay(date: string, el: HTMLElement): void {
+    const { journal } = this;
+    const day = journal ? dayFormatter(journal.timezone) : null;
+    const trades = journal && day ? journal.trades.filter((t) => day(t.exit_time ?? t.entry_time) === date) : [];
+    if (!journal || trades.length === 0) {
+      el.createEl("p", { cls: "adakti-day-missing", text: "Import your Adakti export on this device to see this day. The trades are also listed as text below." });
+      return;
+    }
+    renderDay(el.createDiv(), trades, journal.timezone);
   }
 }
 
@@ -39,8 +98,8 @@ class AdaktiSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.folder)
           .onChange(async (value) => {
             const folder = normalizePath(value.trim());
-            this.plugin.settings.folder = folder === "/" ? "" : folder;
-            await this.plugin.saveData(this.plugin.settings);
+            this.plugin.settings = { folder: folder === "/" ? "" : folder };
+            await this.plugin.save();
           }),
       );
   }

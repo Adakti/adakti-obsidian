@@ -1,0 +1,218 @@
+{
+  "format": "adakti-ai-export",
+  "version": 1,
+  "exported_at": "2026-12-04T21:00:00.000Z",
+  "readme": [
+    "Fictional data, for testing the plugin."
+  ],
+  "daily_pnl": {
+    "timezone": "America/New_York",
+    "days": []
+  },
+  "trades": [
+    {
+      "id": "t1",
+      "account_id": "a1",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-01T14:35:00.000Z",
+      "exit_time": "2026-12-01T14:52:00.000Z",
+      "avg_entry_price": 21500.25,
+      "avg_exit_price": 21526,
+      "gross_pnl": 515,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 515,
+      "currency": "USD",
+      "r_multiple": 1.8,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Waited for the retest. Clean entry.",
+      "screenshots": []
+    },
+    {
+      "id": "t2",
+      "account_id": "a1",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "SHORT",
+      "status": "CLOSED",
+      "qty": 1,
+      "entry_time": "2026-12-01T15:40:00.000Z",
+      "exit_time": "2026-12-01T15:48:00.000Z",
+      "avg_entry_price": 21540,
+      "avg_exit_price": 21552.5,
+      "gross_pnl": -250,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -250,
+      "currency": "USD",
+      "r_multiple": -1,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "FOMO",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Chased the move | no retest.",
+      "screenshots": []
+    },
+    {
+      "id": "t3",
+      "account_id": "a1",
+      "account_name": "NQ 50K Combine",
+      "symbol": "ES",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-02T14:31:00.000Z",
+      "exit_time": "2026-12-02T15:10:00.000Z",
+      "avg_entry_price": 6020.5,
+      "avg_exit_price": 6026.25,
+      "gross_pnl": 575,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 575,
+      "currency": "USD",
+      "r_multiple": 2.1,
+      "playbook": {
+        "id": "p1",
+        "name": "Opening range"
+      },
+      "tags": [
+        {
+          "name": "A+ setup",
+          "category": null,
+          "category_kind": null
+        },
+        {
+          "name": "CPI",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t4",
+      "account_id": "a1",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 2,
+      "entry_time": "2026-12-03T15:05:00.000Z",
+      "exit_time": "2026-12-03T15:20:00.000Z",
+      "avg_entry_price": 21480,
+      "avg_exit_price": 21469,
+      "gross_pnl": -440,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": -440,
+      "currency": "USD",
+      "r_multiple": -1.1,
+      "playbook": null,
+      "tags": [
+        {
+          "name": "Revenge trade",
+          "category": null,
+          "category_kind": null
+        }
+      ],
+      "note": "Second trade after the stop. Should have walked away.",
+      "screenshots": []
+    },
+    {
+      "id": "t5",
+      "account_id": "a1",
+      "account_name": "FTMO 25K",
+      "symbol": "EURUSD",
+      "side": "LONG",
+      "status": "CLOSED",
+      "qty": 0.5,
+      "entry_time": "2026-12-03T09:10:00.000Z",
+      "exit_time": "2026-12-03T11:30:00.000Z",
+      "avg_entry_price": 1.0521,
+      "avg_exit_price": 1.0546,
+      "gross_pnl": 125,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 125,
+      "currency": "EUR",
+      "r_multiple": 1.4,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    },
+    {
+      "id": "t6",
+      "account_id": "a1",
+      "account_name": "NQ 50K Combine",
+      "symbol": "NQ",
+      "side": "LONG",
+      "status": "OPEN",
+      "qty": 1,
+      "entry_time": "2026-12-04T15:00:00.000Z",
+      "exit_time": null,
+      "avg_entry_price": 21600,
+      "avg_exit_price": null,
+      "gross_pnl": 0,
+      "fees": 0,
+      "swap": 0,
+      "net_pnl": 0,
+      "currency": "USD",
+      "r_multiple": null,
+      "playbook": null,
+      "tags": [],
+      "note": null,
+      "screenshots": []
+    }
+  ],
+  "journal_entries": [
+    {
+      "id": "e2026-12-01",
+      "date": "2026-12-01",
+      "title": "First day of the month",
+      "mood_1_to_5": 3,
+      "mood_before_1_to_5": 4,
+      "mindset_words": [
+        "Calm"
+      ],
+      "content": "Good plan, one impulsive trade.\n\n- Stick to the retest\n- Stop after one loss",
+      "screenshot_count": 0,
+      "screenshots": [],
+      "updated_at": "2026-12-01T20:00:00.000Z"
+    },
+    {
+      "id": "e2026-12-05",
+      "date": "2026-12-05",
+      "title": "Weekly review",
+      "mood_1_to_5": 4,
+      "mood_before_1_to_5": null,
+      "mindset_words": [],
+      "content": "Best setup: opening range. Worst habit: second trade after a stop.",
+      "screenshot_count": 0,
+      "screenshots": [],
+      "updated_at": "2026-12-05T20:00:00.000Z"
+    }
+  ]
+}

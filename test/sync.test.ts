@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ExportFileError, parseExport } from "./export-file";
-import { BLOCK_END, BLOCK_START, mergeBlock, money, renderDays, type DayNote } from "./render";
-import { notePath, OUR_PROPERTIES, syncNotes, type NoteStore } from "./sync";
+import { ExportFileError, parseExport } from "../src/export-file";
+import { BLOCK_END, BLOCK_START, mergeBlock, money, renderDays, type DayNote } from "../src/render";
+import { balanceCurve, readDashboard } from "../src/dashboard-data";
+import { notePath, OUR_PROPERTIES, syncNotes, type NoteStore } from "../src/sync";
 
-const raw = readFileSync("samples/adakti-ai-export-sample.json", "utf8");
+const raw = readFileSync("test/small-export.json", "utf8");
 type Json = { trades: Record<string, unknown>[]; journal_entries: Record<string, unknown>[]; daily_pnl: { timezone: string } };
 const sample = () => JSON.parse(raw) as Json;
 const daysOf = (data: unknown) => renderDays(parseExport(JSON.stringify(data)));
@@ -77,7 +78,7 @@ describe("renderDays", () => {
   it("keeps the table intact when user text has pipes or line breaks", () => {
     const d = sample();
     d.trades = [{ ...d.trades[0], tags: [{ name: "a|b\nc" }], note: null }];
-    const row = dayOf(d, "2026-12-01").block.split("\n").find((l) => l.startsWith("| 09:35"));
+    const row = dayOf(d, "2026-12-01").block.split("\n").find((l) => l.startsWith("> | 09:35"));
     expect(row).toContain("a\\|b c");
   });
   it("user text cannot contain our markers", () => {
@@ -131,5 +132,38 @@ describe("syncNotes", () => {
   it("owns exactly the properties it writes", () => {
     const written = new Set(daysOf(sample()).flatMap((d) => Object.keys(d.properties)));
     for (const k of written) expect(OUR_PROPERTIES).toContain(k);
+  });
+});
+
+describe("readDashboard", () => {
+  const raw2 = JSON.parse(readFileSync("samples/adakti-ai-export-sample.json", "utf8")) as Record<string, unknown>;
+  const data = readDashboard(raw2);
+  const trades = parseExport(JSON.stringify(raw2)).trades;
+  const daysOfAccount = (name: string) => {
+    const sums = new Map<string, number>();
+    for (const t of trades) if (t.account_name === name) sums.set((t.exit_time ?? "").slice(0, 10), (sums.get((t.exit_time ?? "").slice(0, 10)) ?? 0) + t.net_pnl);
+    return [...sums].sort(([a], [b]) => a.localeCompare(b)).map(([date, pnl]) => ({ date, pnl }));
+  };
+  it("reads the figures of the export", () => {
+    expect(data.accounts.map((a) => a.name)).toEqual(["NQ 50K Combine", "ES 100K Combine"]);
+    expect(data.stats?.net).toBeCloseTo(data.days.reduce((a, d) => a + d.pnl, 0), 1);
+  });
+  it("gives empty panels, not errors, when sections are missing", () => {
+    for (const bad of [null, {}, { performance_summary: 3, challenge_progress: { accounts: [{ rules: null }] }, payouts: [] }]) {
+      expect(readDashboard(bad)).toMatchObject({ stats: null, days: [], accounts: [], tags: [], money: null });
+    }
+  });
+  it("draws a balance curve only when the trades explain the balance", () => {
+    const a = data.accounts[0];
+    if (!a) throw new Error("no account");
+    const curve = balanceCurve(a, daysOfAccount(a.name));
+    expect(curve).toHaveLength(a.tradingDays);
+    expect(curve.at(-1)?.balance).toBeCloseTo(a.balance, 1);
+    expect(balanceCurve({ ...a, balance: a.balance - 500 }, daysOfAccount(a.name))).toEqual([]);
+  });
+  it("draws the money chart only when the ledger adds up to the summary", () => {
+    expect(data.money?.flow.length).toBeGreaterThan(1);
+    const payouts = raw2.payouts as { entries: unknown[] };
+    expect(readDashboard({ ...raw2, payouts: { ...payouts, entries: payouts.entries.slice(1) } }).money?.flow).toEqual([]);
   });
 });

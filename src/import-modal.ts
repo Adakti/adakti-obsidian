@@ -1,15 +1,18 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
 import { ExportFileError, parseExport } from "./export-file";
+import { toStoredJournal, type StoredJournal } from "./journal";
 import { renderDays, type DayNote } from "./render";
 import { syncNotes } from "./sync";
 import { vaultStore } from "./vault-store";
 
 export class ImportModal extends Modal {
   private days: DayNote[] = [];
+  private journal: StoredJournal | null = null;
 
   constructor(
     app: App,
     private readonly folder: string,
+    private readonly onImported: (journal: StoredJournal) => Promise<void>,
   ) {
     super(app);
   }
@@ -36,6 +39,7 @@ export class ImportModal extends Modal {
     input.addEventListener("change", () => {
       void (async () => {
         this.days = [];
+        this.journal = null;
         importButton?.setDisabled(true);
         const file = input.files?.[0];
         if (!file) {
@@ -43,7 +47,10 @@ export class ImportModal extends Modal {
           return;
         }
         try {
-          this.days = renderDays(parseExport(await file.text()));
+          const raw = await file.text();
+          const data = parseExport(raw);
+          this.days = renderDays(data);
+          this.journal = toStoredJournal(data, raw);
         } catch (e) {
           status.setText(e instanceof ExportFileError ? e.message : "This file cannot be read.");
           return;
@@ -71,6 +78,7 @@ export class ImportModal extends Modal {
         new Notice(`Adakti: ${r.skipped.length} notes left unchanged because the import block was edited: ${r.skipped.join(", ")}`, 0);
       }
       this.close();
+      if (this.journal) await this.onImported(this.journal);
     } catch (e) {
       console.error("Adakti import failed", e);
       new Notice("Adakti: the import stopped before the end. Run it again: notes already written will not be duplicated.", 0);

@@ -3,6 +3,8 @@ import type { AdaktiExport, ExportEntry, ExportTrade } from "./export-file";
 
 export const BLOCK_START = "%% adakti:start %%";
 export const BLOCK_END = "%% adakti:end %%";
+/** Code block that shows the trades of one day. Its content is the date. */
+export const DAY_CODE_BLOCK = "adakti-day";
 
 export interface DayNote {
   /** YYYY-MM-DD, in the time zone the user chose in Adakti. */
@@ -122,25 +124,17 @@ export function renderDays(data: AdaktiExport): DayNote[] {
       const mood = d.entries.find((e) => e.mood_1_to_5 !== null)?.mood_1_to_5;
       if (mood !== null && mood !== undefined) properties.mood = mood;
 
+      // Plain Markdown copy of the trades, folded: the note stays complete without the plugin.
+      const asText = [
+        ...(sums.length > 0 ? [`**Net result: ${sums.map(([c, v]) => money(v, c)).join(" | ")}** (${closed.length} ${closed.length === 1 ? "trade" : "trades"})`, ""] : []),
+        ...tradeTable(trades, time).map(withoutMarkers),
+        ...notes.flatMap((t) => ["", `**${cell(withoutMarkers(`${t.symbol} ${time(t.entry_time)}`))}**`, "", ...withoutMarkers(t.note ?? "").trim().split("\n")]),
+      ];
       const lines = [
         BLOCK_START,
-        ...(sums.length > 0
-          ? [`**Net result: ${sums.map(([c, v]) => money(v, c)).join(" | ")}** (${closed.length} ${closed.length === 1 ? "trade" : "trades"})`, ""]
-          : []),
+        ...(trades.length > 0 ? [`\`\`\`${DAY_CODE_BLOCK}`, date, "```", ""] : []),
         ...d.entries.flatMap(renderEntry),
-        ...(trades.length > 0 ? ["## Trades", "", ...tradeTable(trades, time).map(withoutMarkers), ""] : []),
-        ...(notes.length > 0
-          ? [
-              "## Trade notes",
-              "",
-              ...notes.flatMap((t) => [
-                `### ${cell(withoutMarkers(`${t.symbol} ${time(t.entry_time)}`))}`,
-                "",
-                withoutMarkers(t.note ?? "").trim(),
-                "",
-              ]),
-            ]
-          : []),
+        ...(trades.length > 0 ? ["> [!note]- Trades as text", ...asText.map((l) => (l === "" ? ">" : `> ${l}`)), ""] : []),
         "*Imported from [Adakti](https://adakti.com). Write outside this block: your own text is never changed.*",
         BLOCK_END,
       ];
