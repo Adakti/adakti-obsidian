@@ -1,0 +1,10 @@
+{
+  "id": "adakti-journal",
+  "name": "Adakti Trading Journal",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.7",
+  "description": "Turn your Adakti trading journal export into one note per trading day, with your trades, results, tags and journal entries.",
+  "author": "Adakti",
+  "authorUrl": "https://adakti.com",
+  "isDesktopOnly": false
+}
