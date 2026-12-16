@@ -48,7 +48,7 @@ $("files").append(...dates.slice(0, 14).map((d) => {
   b.addEventListener("click", () => openDay(d));
   return b;
 }));
-renderDashboard($("pane-board"), board, { openDay });
+renderDashboard($("pane-board"), board, data.trades, data.timezone, { openDay });
 $("tab-board").addEventListener("click", () => tab("board"));
 $("tab-note").addEventListener("click", () => openDay(current));
 $("ribbon-board").addEventListener("click", () => tab("board"));

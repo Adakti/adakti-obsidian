@@ -3,7 +3,7 @@ const css = readFileSync("styles.css", "utf8"), js = readFileSync("proto/out.js"
 writeFileSync("proto/index.html", `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adakti dans Obsidian</title>
-<meta name="claude:search" content="Maquette cliquable du plugin Adakti pour Obsidian : une fenetre Obsidian sombre ou claire avec un tableau de bord de trading (courbe cumulee, calendrier de resultats, comptes prop firm, habitudes, strategies) et des notes quotidiennes avec une carte par trade. On clique sur un jour pour ouvrir sa note. Donnees fictives.">
+<meta name="claude:search" content="Maquette cliquable du plugin Adakti pour Obsidian : une fenetre Obsidian sombre ou claire avec le tableau de bord d Adakti (net consolide, comptes prop firm, marge avant liquidation, calendrier de resultats, suivi de challenge, depenses et payouts, pires erreurs, tags, derniers trades) et des notes quotidiennes avec une carte par trade. On clique sur un jour pour ouvrir sa note. Donnees fictives.">
 <style>
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
 body{margin:0;background:#101012;color:#dcddde;font:15px/1.5 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column}
@@ -25,14 +25,14 @@ body{margin:0;background:#101012;color:#dcddde;font:15px/1.5 Inter,ui-sans-serif
 #tabs{display:flex;gap:4px;padding:8px 10px 0;background:var(--background-secondary)}
 #tabs button{font:inherit;font-size:13.5px;border:0;padding:8px 16px;border-radius:8px 8px 0 0;background:none;color:var(--text-muted);cursor:pointer}
 #tabs button[aria-selected=true]{background:var(--background-primary);color:var(--text-normal)}
-#scroll{flex:1;min-height:0;overflow:auto;padding:20px clamp(14px,3vw,34px) 40px}
-#pane-board{max-width:1180px;margin:0 auto}#pane-note{max-width:740px;margin:0 auto}
+#scroll{flex:1;min-height:0;overflow:auto}
+#pane-board{padding:24px clamp(14px,2.4vw,32px) 40px;min-height:100%}#pane-note{max-width:820px;margin:0 auto;padding:20px 16px 40px}
 #note-title{font-size:30px;margin:4px 0 14px;line-height:1.1}#note-text h2{margin:26px 0 6px;font-size:21px}
 #own{margin-top:22px;color:var(--text-muted)}
 @media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);margin:0}#ribbon,#side{display:none}}
 ${css}
 </style></head><body>
-<div id="bar"><h1>Adakti dans Obsidian</h1><p>Maquette cliquable, données fictives. Clique sur un jour du calendrier ou sur la courbe pour ouvrir sa note.</p><button type="button" data-theme-set="theme-dark" aria-pressed="true">Sombre</button><button type="button" data-theme-set="theme-light" aria-pressed="false">Clair</button></div>
+<div id="bar"><h1>Adakti dans Obsidian</h1><p>Maquette cliquable, données fictives. Change de compte en haut, ou clique sur un jour du calendrier pour ouvrir sa note.</p><button type="button" data-theme-set="theme-dark" aria-pressed="true">Sombre</button><button type="button" data-theme-set="theme-light" aria-pressed="false">Clair</button></div>
 <div id="app" class="theme-dark" lang="en">
 <nav id="ribbon" aria-label="Ribbon"><button id="ribbon-board" type="button" aria-label="Open Adakti dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v4M9 15v2M17 3v2M17 13v3M3 3v16a2 2 0 0 0 2 2h16"/><rect x="7" y="9" width="4" height="6" rx="1"/><rect x="15" y="5" width="4" height="8" rx="1"/></svg></button></nav>
 <aside id="side"><span>Adakti</span><span>2026</span><div id="files"></div></aside>

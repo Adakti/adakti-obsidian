@@ -15,26 +15,52 @@
         "currency": "USD",
         "tracking": "prop_firm",
         "status": "IN_PROGRESS",
+        "fail_reason": null,
         "rules": {
-          "label": "Topstep 50K Combine",
+          "label": "50K Combine",
           "prop_firm": "topstep",
+          "stage": "EVAL",
           "size": 50000,
           "profit_target": 3000,
           "max_loss_limit": 2000,
+          "drawdown_type": "TRAILING_EOD",
           "daily_loss_limit": 1000
+        },
+        "balance": {
+          "starting": 50000,
+          "current": 51650.6,
+          "peak": 52047.5,
+          "target": 53000,
+          "liquidation_floor": 50000
         },
         "profit": {
           "current": 1650.6,
           "effective_target": 3000,
+          "remaining_to_target": 1349.4,
           "progress_pct": 55.02
         },
         "drawdown": {
-          "buffer_before_liquidation": 1650.6
+          "buffer_before_liquidation": 1650.6,
+          "floor_locked_by": "profit",
+          "min_buffer_ever": 1335.6
         },
         "daily_loss": {
           "limit": 1000,
-          "today_pnl": 0
-        }
+          "today_pnl": 0,
+          "worst_day": {
+            "date": "2026-12-11",
+            "net_pnl": -403.2
+          }
+        },
+        "consistency": {
+          "best_day": {
+            "date": "2026-12-09",
+            "net_pnl": 512.4
+          },
+          "best_day_share_pct": 31.04
+        },
+        "trading_days": 13,
+        "payout_eligibility": null
       },
       {
         "account_id": "a1",
@@ -43,36 +69,138 @@
         "currency": "USD",
         "tracking": "prop_firm",
         "status": "IN_PROGRESS",
+        "fail_reason": null,
         "rules": {
-          "label": "Topstep 100K Combine",
+          "label": "100K Combine",
           "prop_firm": "topstep",
+          "stage": "EVAL",
           "size": 100000,
           "profit_target": 6000,
           "max_loss_limit": 3000,
+          "drawdown_type": "TRAILING_EOD",
           "daily_loss_limit": 2000
+        },
+        "balance": {
+          "starting": 100000,
+          "current": 101024.8,
+          "peak": 101478.4,
+          "target": 106000,
+          "liquidation_floor": 98478.4
         },
         "profit": {
           "current": 1024.8,
           "effective_target": 6000,
+          "remaining_to_target": 4975.2,
           "progress_pct": 17.08
         },
         "drawdown": {
-          "buffer_before_liquidation": 2546.4
+          "buffer_before_liquidation": 2546.4,
+          "floor_locked_by": null,
+          "min_buffer_ever": 2094.9
         },
         "daily_loss": {
           "limit": 2000,
-          "today_pnl": 247.8
-        }
+          "today_pnl": 247.8,
+          "worst_day": {
+            "date": "2026-12-10",
+            "net_pnl": -344.4
+          }
+        },
+        "consistency": {
+          "best_day": {
+            "date": "2026-11-05",
+            "net_pnl": 510.3
+          },
+          "best_day_share_pct": 49.8
+        },
+        "trading_days": 19,
+        "payout_eligibility": null
       }
     ]
   },
   "payouts": {
+    "entries": [
+      {
+        "id": "l0",
+        "type": "COST",
+        "date": "2026-10-12",
+        "currency": "USD",
+        "amount": 49,
+        "cost_type": "subscription"
+      },
+      {
+        "id": "l1",
+        "type": "COST",
+        "date": "2026-10-12",
+        "currency": "USD",
+        "amount": 99,
+        "cost_type": "subscription"
+      },
+      {
+        "id": "l2",
+        "type": "RESET",
+        "date": "2026-10-30",
+        "currency": "USD",
+        "amount": 49,
+        "cost_type": null
+      },
+      {
+        "id": "l3",
+        "type": "COST",
+        "date": "2026-11-02",
+        "currency": "USD",
+        "amount": 149,
+        "cost_type": "activation"
+      },
+      {
+        "id": "l4",
+        "type": "COST",
+        "date": "2026-11-12",
+        "currency": "USD",
+        "amount": 148,
+        "cost_type": "subscription"
+      },
+      {
+        "id": "l5",
+        "type": "PAYOUT",
+        "date": "2026-11-27",
+        "currency": "USD",
+        "amount": 1400,
+        "cost_type": null,
+        "payout_net_received": 1260
+      },
+      {
+        "id": "l6",
+        "type": "PAYOUT",
+        "date": "2026-12-11",
+        "currency": "USD",
+        "amount": 1200,
+        "cost_type": null,
+        "payout_net_received": 1080
+      },
+      {
+        "id": "l7",
+        "type": "COST",
+        "date": "2026-12-12",
+        "currency": "USD",
+        "amount": 148,
+        "cost_type": "subscription"
+      }
+    ],
     "summary_by_currency": [
       {
         "currency": "USD",
-        "total_costs": 1342,
+        "total_costs": 642,
+        "costs_by_type": {
+          "subscription": 444,
+          "activation": 149,
+          "reset": 49
+        },
         "total_payouts_net_received": 2340,
-        "net": 998
+        "net": 1698,
+        "roi_pct": 264.49,
+        "payout_count": 2,
+        "reset_count": 1
       }
     ]
   },
@@ -89,7 +217,10 @@
       "expectancy": 84.12,
       "avg_r": 0.4,
       "r_trades": 89,
-      "max_drawdown": 1587.6
+      "max_drawdown": 1587.6,
+      "avg_win": 347.14,
+      "avg_loss": -197.25,
+      "avg_hold_sec": 1340
     }
   },
   "daily_pnl": {
@@ -313,6 +444,8 @@
     "rows": [
       {
         "tag": "FOMO",
+        "category_kind": "MISTAKE",
+        "win_rate_pct": 21.43,
         "trades": 14,
         "net_pnl": -905.1,
         "has_baseline": true,
@@ -322,6 +455,8 @@
       },
       {
         "tag": "Revenge trade",
+        "category_kind": "MISTAKE",
+        "win_rate_pct": 25,
         "trades": 12,
         "net_pnl": -753.9,
         "has_baseline": true,
@@ -331,6 +466,8 @@
       },
       {
         "tag": "CPI",
+        "category_kind": "NEWS",
+        "win_rate_pct": 25,
         "trades": 12,
         "net_pnl": -747.6,
         "has_baseline": true,
@@ -340,6 +477,8 @@
       },
       {
         "tag": "Moved stop",
+        "category_kind": "MISTAKE",
+        "win_rate_pct": 16.67,
         "trades": 6,
         "net_pnl": -1253.7,
         "has_baseline": true,
@@ -349,6 +488,8 @@
       },
       {
         "tag": "A+ setup",
+        "category_kind": null,
+        "win_rate_pct": 75,
         "trades": 24,
         "net_pnl": 5682.6,
         "has_baseline": true,
@@ -375,7 +516,10 @@
           "expectancy": 187.4,
           "avg_r": 0.89,
           "r_trades": 42,
-          "max_drawdown": 564.9
+          "max_drawdown": 564.9,
+          "avg_win": 375.6,
+          "avg_loss": -189,
+          "avg_hold_sec": 1334
         }
       },
       {
@@ -392,7 +536,10 @@
           "expectancy": 23.67,
           "avg_r": 0.11,
           "r_trades": 26,
-          "max_drawdown": 865.2
+          "max_drawdown": 865.2,
+          "avg_win": 297.68,
+          "avg_loss": -211.2,
+          "avg_hold_sec": 1392
         }
       }
     ]
@@ -458,7 +605,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -551,7 +698,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -581,7 +728,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Straight back in after the stop. Should have walked away.",
@@ -638,7 +785,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -695,7 +842,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -875,7 +1022,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -995,7 +1142,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Straight back in after the stop. Should have walked away.",
@@ -1025,7 +1172,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -1091,7 +1238,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Moved my stop twice. Not the plan.",
@@ -1178,7 +1325,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -1216,7 +1363,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -1560,7 +1707,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -1595,7 +1742,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -1723,7 +1870,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -1756,7 +1903,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -1822,7 +1969,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -1882,7 +2029,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -1915,7 +2062,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Straight back in after the stop. Should have walked away.",
@@ -2179,7 +2326,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -2245,7 +2392,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -2278,7 +2425,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Straight back in after the stop. Should have walked away.",
@@ -2403,7 +2550,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -2438,7 +2585,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -2656,7 +2803,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -2686,7 +2833,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
@@ -2752,7 +2899,7 @@
         {
           "name": "Revenge trade",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -2790,7 +2937,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         },
         {
           "name": "CPI",
@@ -2852,7 +2999,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -2942,7 +3089,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -2972,7 +3119,7 @@
         {
           "name": "Moved stop",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Moved my stop twice. Not the plan.",
@@ -3035,7 +3182,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": "Chased the move, no retest.",
@@ -3065,7 +3212,7 @@
         {
           "name": "FOMO",
           "category": null,
-          "category_kind": null
+          "category_kind": "MISTAKE"
         }
       ],
       "note": null,
