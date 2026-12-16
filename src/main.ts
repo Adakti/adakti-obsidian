@@ -1,4 +1,4 @@
-import { normalizePath, Notice, Plugin, PluginSettingTab, Setting, type App } from "obsidian";
+import { normalizePath, Notice, Plugin, PluginSettingTab, Setting, type App, type SettingDefinitionItem } from "obsidian";
 import { DASHBOARD_VIEW, DashboardView } from "./dashboard-view";
 import { ImportModal } from "./import-modal";
 import type { StoredJournal } from "./journal";
@@ -78,6 +78,11 @@ export default class AdaktiJournalPlugin extends Plugin {
   }
 }
 
+const FOLDER = {
+  name: "Notes folder",
+  desc: "Where the daily notes are created, with one subfolder per year. Notes already imported are not moved.",
+};
+
 class AdaktiSettingTab extends PluginSettingTab {
   constructor(
     app: App,
@@ -86,21 +91,28 @@ class AdaktiSettingTab extends PluginSettingTab {
     super(app, plugin);
   }
 
+  /** Obsidian 1.13 and later: the setting also shows in the settings search. */
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    return [{ name: FOLDER.name, desc: FOLDER.desc, control: { type: "text", key: "folder", placeholder: DEFAULT_SETTINGS.folder } }];
+  }
+
+  async setControlValue(_key: string, value: unknown): Promise<void> {
+    await this.setFolder(String(value));
+  }
+
+  /** Obsidian before 1.13. */
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
     new Setting(containerEl)
-      .setName("Notes folder")
-      .setDesc("Where the daily notes are created, with one subfolder per year. Notes already imported are not moved.")
-      .addText((t) =>
-        t
-          .setPlaceholder(DEFAULT_SETTINGS.folder)
-          .setValue(this.plugin.settings.folder)
-          .onChange(async (value) => {
-            const folder = normalizePath(value.trim());
-            this.plugin.settings = { folder: folder === "/" ? "" : folder };
-            await this.plugin.save();
-          }),
-      );
+      .setName(FOLDER.name)
+      .setDesc(FOLDER.desc)
+      .addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.folder).setValue(this.plugin.settings.folder).onChange((value) => this.setFolder(value)));
+  }
+
+  private async setFolder(value: string): Promise<void> {
+    const folder = normalizePath(value.trim());
+    this.plugin.settings = { folder: folder === "/" ? "" : folder };
+    await this.plugin.save();
   }
 }

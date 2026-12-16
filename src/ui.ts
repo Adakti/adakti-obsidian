@@ -15,28 +15,20 @@ import type { ExportTrade } from "./export-file";
 import { dayFormatter } from "./render";
 
 type Child = Node | string | null;
-type H = (tag: string, cls?: string, ...kids: Child[]) => HTMLElement;
-type S = (tag: string, attrs: Record<string, string | number>, ...kids: Child[]) => SVGElement;
-
 export interface DashboardHandlers {
   openDay(date: string): void;
 }
 
-function maker(doc: Document): { h: H; s: S } {
-  return {
-    h: (tag, cls = "", ...kids) => {
-      const e = doc.createElement(tag);
-      if (cls) e.className = cls;
-      for (const k of kids) if (k !== null) e.append(k);
-      return e;
-    },
-    s: (tag, attrs, ...kids) => {
-      const e = doc.createElementNS("http://www.w3.org/2000/svg", tag);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
-      for (const k of kids) if (k !== null) e.append(k);
-      return e;
-    },
-  };
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", ...kids: Child[]): HTMLElementTagNameMap[K] {
+  const e = createEl(tag, cls ? { cls } : undefined);
+  for (const k of kids) if (k !== null) e.append(k);
+  return e;
+}
+
+function s<K extends keyof SVGElementTagNameMap>(tag: K, attr: Record<string, string | number>, ...kids: Child[]): SVGElementTagNameMap[K] {
+  const e = createSvg(tag, { attr });
+  for (const k of kids) if (k !== null) e.append(k);
+  return e;
 }
 
 const SYMBOLS: Record<string, string> = { USD: "$", EUR: "€", GBP: "£" };
@@ -68,7 +60,7 @@ function clock(timezone: string): (iso: string) => string {
   return (iso) => f.format(new Date(iso));
 }
 
-function card(h: H, title: string, aside: Child, ...body: Child[]): HTMLElement {
+function card(title: string, aside: Child, ...body: Child[]): HTMLElement {
   return h("section", "adk-card", h("header", "adk-card-head", h("h3", "", title), aside), h("div", "adk-card-body", ...body));
 }
 
@@ -86,8 +78,7 @@ interface ChartSpec {
 }
 
 /** Line chart. The labels are HTML, so they never stretch with the drawing. */
-function chart(doc: Document, o: ChartSpec): HTMLElement {
-  const { h, s } = maker(doc);
+function chart(o: ChartSpec): HTMLElement {
   const W = 600;
   const T = 200;
   const all = [...o.lines.flatMap((l) => l.values), ...o.marks.map((m) => m.value)];
@@ -195,7 +186,7 @@ function readings(a: DashboardAccount): Reading[] {
   ];
 }
 
-function readingRow(h: H, r: Reading): HTMLElement {
+function readingRow(r: Reading): HTMLElement {
   const gauge = r.fill === null ? h("span", "adk-gauge is-none") : filled(h("span", "adk-gauge"), r.fill);
   return h(
     "div",
@@ -222,7 +213,7 @@ interface Selection {
   onChange(f: () => void): void;
 }
 
-function netColumn(h: H, data: DashboardData): HTMLElement | null {
+function netColumn(data: DashboardData): HTMLElement | null {
   const st = data.stats;
   if (!st) return null;
   const c = data.currency;
@@ -271,7 +262,7 @@ function netColumn(h: H, data: DashboardData): HTMLElement | null {
   );
 }
 
-function head(h: H, data: DashboardData, selection: Selection): HTMLElement {
+function head(data: DashboardData, selection: Selection): HTMLElement {
   const rows = data.accounts.map((a) => {
     const net = h("b", a.profit >= 0 ? "is-up" : "is-down", amount(a.profit, a.currency, { whole: true, sign: true }));
     const b = h("button", "adk-account", h("span", "", h("strong", "", a.name), h("small", "", a.label)), net);
@@ -279,17 +270,17 @@ function head(h: H, data: DashboardData, selection: Selection): HTMLElement {
     selection.onChange(() => b.setAttribute("aria-pressed", String(selection.get() === a)));
     return h("li", "", b);
   });
-  if (rows.length === 0) return h("section", "adk-head is-alone", netColumn(h, data));
+  if (rows.length === 0) return h("section", "adk-head is-alone", netColumn(data));
   const reads = h("div", "adk-col adk-readings");
   reads.setAttribute("aria-live", "polite");
   selection.onChange(() => {
     const a = selection.get();
-    reads.replaceChildren(...(a ? readings(a).map((r) => readingRow(h, r)) : []));
+    reads.replaceChildren(...(a ? readings(a).map((r) => readingRow(r)) : []));
   });
-  return h("section", "adk-head", netColumn(h, data), h("div", "adk-col", h("p", "adk-label", `Accounts | ${rows.length}`), h("ul", "adk-accounts", ...rows)), reads);
+  return h("section", "adk-head", netColumn(data), h("div", "adk-col", h("p", "adk-label", `Accounts | ${rows.length}`), h("ul", "adk-accounts", ...rows)), reads);
 }
 
-function calendar(h: H, days: readonly DashboardDay[], c: string, on: DashboardHandlers): HTMLElement {
+function calendar(days: readonly DashboardDay[], c: string, on: DashboardHandlers): HTMLElement {
   const byDate = new Map(days.map((d) => [d.date, d]));
   const months = [...new Set(days.map((d) => d.date.slice(0, 7)))].sort();
   const strongest = Math.max(1, ...days.map((d) => Math.abs(d.pnl)));
@@ -342,7 +333,7 @@ function calendar(h: H, days: readonly DashboardDay[], c: string, on: DashboardH
     grid.replaceChildren(...cells);
   };
   const button = (label: string, text: string, step: number): HTMLButtonElement => {
-    const b = h("button", "adk-nav", text) as HTMLButtonElement;
+    const b = h("button", "adk-nav", text);
     b.setAttribute("aria-label", label);
     b.addEventListener("click", () => {
       at += step;
@@ -359,11 +350,10 @@ function calendar(h: H, days: readonly DashboardDay[], c: string, on: DashboardH
     draw();
   });
   draw();
-  return card(h, "P&L calendar", toggle, h("div", "adk-cal-bar", prev, title, next, h("span", "adk-label", "P&L this month"), total), grid);
+  return card("P&L calendar", toggle, h("div", "adk-cal-bar", prev, title, next, h("span", "adk-label", "P&L this month"), total), grid);
 }
 
-function challenge(doc: Document, a: DashboardAccount, days: readonly DatedAmount[]): HTMLElement {
-  const { h } = maker(doc);
+function challenge(a: DashboardAccount, days: readonly DatedAmount[]): HTMLElement {
   const m = (v: number, sign = false) => amount(v, a.currency, { sign });
   const box = (label: string, value: string, cls: string, note = "") => h("div", "", h("p", "adk-label", label), h("b", cls, value), note ? h("small", "", note) : null);
   const line = (label: string, value: string, cls = "") => h("p", "adk-row", h("span", "", label), h("b", cls, value));
@@ -387,7 +377,7 @@ function challenge(doc: Document, a: DashboardAccount, days: readonly DatedAmoun
           "div",
           "",
           h("p", "adk-label", "Balance curve"),
-          chart(doc, {
+          chart({
             dates: curve.map((p) => p.date),
             lines: [{ values: curve.map((p) => p.balance), cls: "is-ink", area: true }],
             marks: [...(a.target > 0 ? [{ value: a.start + a.target, cls: "is-up is-dashed" }] : []), { value: a.floor, cls: "is-down" }],
@@ -425,12 +415,10 @@ function challenge(doc: Document, a: DashboardAccount, days: readonly DatedAmoun
 
 const COSTS: Record<string, string> = { subscription: "Subscriptions", activation: "Activations", reset: "Resets", data: "Data", other: "Other" };
 
-function economics(doc: Document, m: DashboardMoney): HTMLElement {
-  const { h } = maker(doc);
+function economics(m: DashboardMoney): HTMLElement {
   const f = (v: number, sign = false) => amount(v, m.currency, { sign });
   const tile = (label: string, value: string, cls: string) => h("div", `adk-tile ${cls}`, h("p", "adk-label", label), h("b", "", value));
   return card(
-    h,
     "Prop firm: economics",
     null,
     h(
@@ -443,7 +431,7 @@ function economics(doc: Document, m: DashboardMoney): HTMLElement {
     ),
     h("p", "adk-facts", h("span", "", count(m.payoutCount, "payout")), h("span", "", count(m.resetCount, "reset")), ...m.costsByType.map(([k, v]) => h("span", "", `${COSTS[k] ?? k}: ${f(v)}`))),
     m.flow.length > 1
-      ? chart(doc, {
+      ? chart({
           dates: m.flow.map((p) => p.date),
           lines: [
             { values: m.flow.map((p) => p.costs), cls: "is-down is-dashed" },
@@ -458,7 +446,7 @@ function economics(doc: Document, m: DashboardMoney): HTMLElement {
   );
 }
 
-function worstMistakes(h: H, tags: readonly DashboardTag[], c: string): HTMLElement | null {
+function worstMistakes(tags: readonly DashboardTag[], c: string): HTMLElement | null {
   const worst = tags
     .filter((t) => t.mistake && t.compared && t.lift < 0)
     .sort((a, b) => a.total - b.total)
@@ -471,10 +459,10 @@ function worstMistakes(h: H, tags: readonly DashboardTag[], c: string): HTMLElem
       h("div", "", h("strong", "", t.name), h("small", "", `${count(t.trades, "trade")} | ${Math.round(t.winRate)}% WR`)),
       h("div", "adk-right", h("b", "is-down", amount(t.lift, c)), h("small", "", "/ tr vs base"), h("small", "", `total ${amount(t.total, c)}`)),
     );
-  return card(h, "Worst mistakes", null, h("ul", "adk-list", ...worst.map(row)));
+  return card("Worst mistakes", null, h("ul", "adk-list", ...worst.map(row)));
 }
 
-function byTag(h: H, tags: readonly DashboardTag[], c: string): HTMLElement | null {
+function byTag(tags: readonly DashboardTag[], c: string): HTMLElement | null {
   if (tags.length === 0) return null;
   const rows = [...tags].sort((a, b) => b.net - a.net).slice(0, 12);
   const top = Math.max(1, ...rows.map((t) => Math.abs(t.net)));
@@ -485,12 +473,12 @@ function byTag(h: H, tags: readonly DashboardTag[], c: string): HTMLElement | nu
       h("p", "adk-row", h("span", "", h("strong", "", t.name), h("small", "", ` ${t.trades}T | ${Math.round(t.winRate)}%`)), h("b", tone(t.net), amount(t.net, c, { sign: true }))),
       filled(h("span", "adk-bar is-ink"), (Math.abs(t.net) / top) * 100),
     );
-  return card(h, "Performance by tag", null, ...rows.map(row));
+  return card("Performance by tag", null, ...rows.map(row));
 }
 
-const sideMark = (h: H, t: ExportTrade) => h("span", `adk-side ${t.side === "SHORT" ? "is-down" : "is-up"}`, t.side === "SHORT" ? "S" : "L");
+const sideMark = (t: ExportTrade) => h("span", `adk-side ${t.side === "SHORT" ? "is-down" : "is-up"}`, t.side === "SHORT" ? "S" : "L");
 
-function recentTrades(h: H, trades: readonly ExportTrade[], timezone: string, on: DashboardHandlers): HTMLElement {
+function recentTrades(trades: readonly ExportTrade[], timezone: string, on: DashboardHandlers): HTMLElement {
   const time = clock(timezone);
   const day = dayFormatter(timezone);
   const closed = trades.flatMap((t) => (t.exit_time !== null && !isOpen(t) ? [{ ...t, exit: t.exit_time }] : []));
@@ -504,7 +492,7 @@ function recentTrades(h: H, trades: readonly ExportTrade[], timezone: string, on
       "tr",
       "",
       h("td", "", open),
-      h("td", "", sideMark(h, t)),
+      h("td", "", sideMark(t)),
       h("td", "", when(t.entry_time)),
       h("td", "", when(t.exit)),
       h("td", "", duration((Date.parse(t.exit) - Date.parse(t.entry_time)) / 1000)),
@@ -512,7 +500,7 @@ function recentTrades(h: H, trades: readonly ExportTrade[], timezone: string, on
     );
   });
   const titles = ["Symbol", "Side", "Entry", "Exit", "Duration", "Net P&L"].map((x) => h("th", "", x));
-  return card(h, "Recent trades", null, h("div", "adk-scroll", h("table", "", h("thead", "", h("tr", "", ...titles)), h("tbody", "", ...body))));
+  return card("Recent trades", null, h("div", "adk-scroll", h("table", "", h("thead", "", h("tr", "", ...titles)), h("tbody", "", ...body))));
 }
 
 /** Result of one account per trading day, from its closed trades. */
@@ -527,8 +515,6 @@ function accountDays(name: string, trades: readonly ExportTrade[], day: (iso: st
 }
 
 export function renderDashboard(root: HTMLElement, data: DashboardData, trades: readonly ExportTrade[], timezone: string, on: DashboardHandlers): void {
-  const doc = root.ownerDocument;
-  const { h } = maker(doc);
   root.classList.add("adakti-view");
   if (!data.stats || data.days.length === 0) {
     root.replaceChildren(h("p", "adk-nothing", "No closed trade in this export yet. Import a newer export after your next trade."));
@@ -547,11 +533,11 @@ export function renderDashboard(root: HTMLElement, data: DashboardData, trades: 
     },
     onChange: (f) => listeners.push(f),
   };
-  const top = head(h, data, selection);
+  const top = head(data, selection);
   const single = h("div");
   const day = dayFormatter(timezone);
   selection.onChange(() => {
-    if (current) single.replaceChildren(challenge(doc, current, accountDays(current.name, trades, day)));
+    if (current) single.replaceChildren(challenge(current, accountDays(current.name, trades, day)));
   });
   notify();
   root.replaceChildren(
@@ -560,15 +546,14 @@ export function renderDashboard(root: HTMLElement, data: DashboardData, trades: 
     h(
       "div",
       "adk-widgets",
-      h("div", "", calendar(h, data.days, data.currency, on), data.money ? economics(doc, data.money) : null, byTag(h, data.tags, data.currency)),
-      h("div", "", current ? card(h, "Challenge account (single)", null, single) : null, worstMistakes(h, data.tags, data.currency), recentTrades(h, trades, timezone, on)),
+      h("div", "", calendar(data.days, data.currency, on), data.money ? economics(data.money) : null, byTag(data.tags, data.currency)),
+      h("div", "", current ? card("Challenge account (single)", null, single) : null, worstMistakes(data.tags, data.currency), recentTrades(trades, timezone, on)),
     ),
   );
 }
 
 /** The trades of one day, shown at the top of its note. */
 export function renderDay(root: HTMLElement, trades: readonly ExportTrade[], timezone: string): void {
-  const { h } = maker(root.ownerDocument);
   const time = clock(timezone);
   const ordered = [...trades].sort((a, b) => Date.parse(a.entry_time) - Date.parse(b.entry_time));
   const closed = ordered.filter((t) => !isOpen(t));
@@ -584,7 +569,7 @@ export function renderDay(root: HTMLElement, trades: readonly ExportTrade[], tim
       h(
         "div",
         "adk-trade-line",
-        sideMark(h, t),
+        sideMark(t),
         h("strong", "", t.symbol),
         h("span", "", `x${t.qty}`),
         h("span", "", t.exit_time ? `${time(t.entry_time)} to ${time(t.exit_time)}` : `since ${time(t.entry_time)}`),
